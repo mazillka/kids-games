@@ -319,7 +319,7 @@ async function family() {
 // second game: Zoryk the digger
 async function digger() {
   const openMole = async (save = {}, keepSave) => {
-    if (!keepSave) { localStorage.clear(); for (const k in save) localStorage.setItem(k, save[k]); }
+    if (!keepSave) { localStorage.clear(); localStorage.setItem('veselka-lang', 'uk'); for (const k in save) localStorage.setItem(k, save[k]); }
     frame?.remove(); frame = document.createElement('iframe'); frame.style.cssText = 'width:360px;height:745px'; frame.src = '../zoryk/index.html';
     document.body.append(frame); await new Promise(r => frame.onload = r); await wait(150);
     const w = frame.contentWindow, $ = i => w.document.getElementById(i), M = w.mole;
@@ -359,7 +359,7 @@ const heads = {}, headOf = async file => { const b = await (await fetch(`../voic
   const head = async (who, game) => Object.assign({}, ...await Promise.all(['shared', 'names', 'letters', 'quiz', game].map(p => heads[who + p] ??= headOf(who + '/' + p))));
 async function small(half) {
   const page = async (path, save = {}, keepSave) => {
-    if (!keepSave) { localStorage.clear(); for (const k in save) localStorage.setItem(k, save[k]); }
+    if (!keepSave) { localStorage.clear(); localStorage.setItem('veselka-lang', 'uk'); for (const k in save) localStorage.setItem(k, save[k]); }
     frame?.remove(); frame = document.createElement('iframe'); frame.style.cssText = 'width:360px;height:745px'; frame.src = '../' + path + '/index.html';
     document.body.append(frame); await new Promise(r => frame.onload = r); await wait(150);
     const w = frame.contentWindow, $ = i => w.document.getElementById(i), M = w.level, run = (n, until = () => false) => { for (let i = 0; i < n && !until(); i++) { M.step(.05); if (i % 15 == 0) M.draw(); } };
@@ -461,7 +461,7 @@ async function small(half) {
 // third game: the garage, and the page with all games
 async function garage() {
   const page = async (path, save = {}, keepSave) => {
-    if (!keepSave) { localStorage.clear(); for (const k in save) localStorage.setItem(k, save[k]); }
+    if (!keepSave) { localStorage.clear(); localStorage.setItem('veselka-lang', 'uk'); for (const k in save) localStorage.setItem(k, save[k]); }
     frame?.remove(); frame = document.createElement('iframe'); frame.style.cssText = 'width:360px;height:745px'; frame.src = '../' + path;
     document.body.append(frame); await new Promise(r => frame.onload = r); await wait(150);
     const w = frame.contentWindow, $ = i => w.document.getElementById(i), M = w.garage ?? w.level, run = (n, until = () => false) => { for (let i = 0; i < n && !until(); i++) { M?.step(.05); if (i % 15 == 0) M?.draw(); } };
@@ -652,6 +652,8 @@ async function garage() {
   t.$('lang').click(); await new Promise(r => frame.onload = r); await wait(100); t.w = frame.contentWindow; t.$ = i => t.w.document.getElementById(i); t.$('gear').click(); t.$('recb').click();
   const shown = ['set', 'rec'].map(i => t.$(i).innerText).join().replace('Українська', '') + t.$('ql').textContent; check('parents: the language changes everywhere', t.w.document.documentElement.lang == 'en' && !/[а-яіїєґ]|undefined/i.test(shown), shown);
   t = await page('garage/index.html', {}, true); check('parents: the games follow the settings', t.$('play').textContent == 'Play' && t.$('snd').getAttribute('aria-pressed') == 'false');
+  { const native = t.w.eval('native'), got = [['uk-UA', 'en'], ['en-US', 'uk'], ['pl-PL', 'en-GB'], ['ru', 'uk'], ['EN'], ['de'], []].map(l => native(l)).join(); check('language: the first of our two languages in the browser, else Ukrainian', got == 'uk,en,en,uk,en,uk,uk', got);
+    const first = native(navigator.languages), other = first == 'en' ? 'uk' : 'en', lang = async s => (await page('index.html', { 'veselka-lang': s })).w.document.documentElement.lang; const seen = [await lang(''), await lang(other), await lang(first)]; check('language: follows the browser until a grown-up chooses', seen.join() == [first, other, first].join(), seen); }
   t = await page('index.html');
   check('all games: the letters come with the game', (await t.w.document.fonts.load('16px "Shantell Sans"', 'Гg')).length > 0);
   for (const p of ['', 'zoryk/', 'garage/', 'wash/', 'choir/', 'stars/', 'umbrella/', 'paint/', 'order/', 'hide/', 'nanny/', 'flower/', 'rocket/', 'garland/', 'cards/', 'puzzle/', 'tidy/', 'tales/', 'dress/', 'rainbow/', 'album/', 'ark/', 'bible/', 'piano/', 'sorter/', 'words/', 'trace/', 'sums/', 'fishing/', 'clock/', 'ears/', 'deeds/', 'print/', 'bubble/', 'plan/', 'talk/', 'manifest.webmanifest']) { const s = await (await fetch('../' + p)).text(); check('hidden game is not shown on /' + p, !/href="[^"]*kitty|<title>Киця|"name": "Киця|kitty-192/.test(s)); }

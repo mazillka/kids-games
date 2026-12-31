@@ -4,7 +4,7 @@ Free browser games for young children (about 3 to 8), played mostly on phones. L
 
 ## The essentials
 
-- **Ukrainian is the main language.** Every page opens in Ukrainian, whatever the phone's language. English is second: every text needs both, `tr('українською', 'in English')`.
+- **Ukrainian is the main language.** A page opens in the first of our two languages that the browser asks for (`native` in `shared/common.js`), in Ukrainian if it asks for neither; the choice in the settings wins. English is second: every text needs both, `tr('українською', 'in English')`.
 - **Original work only.** Heroes, stories, drawings and sounds are our own. Do not copy characters or plots from cartoons, books or other games.
 - **A child cannot lose** in Zoryk, the garage or the lessons. A mistake only repeats the question.
 - **Saves must survive.** Never rename a storage key (`veselka-…`, `zoryk`, `garage`, and each small game's folder name) or reorder levels or cars: saves keep their numbers. Read every save as if it were damaged.

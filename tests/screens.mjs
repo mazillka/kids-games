@@ -15,7 +15,13 @@ const root = resolve(import.meta.dirname, '..'),
   );
 mkdirSync(join(root, 'screens'), { recursive: true });
 const browser = await webkit.launch(),
-  phone = await browser.newContext({ viewport: { width, height }, hasTouch: true, isMobile: true, serviceWorkers: 'block' });
+  phone = await browser.newContext({
+    viewport: { width, height },
+    hasTouch: true,
+    isMobile: true,
+    locale: 'uk-UA',
+    serviceWorkers: 'block',
+  });
 // two levels are done, so every kind of button is visible
 await phone.addInitScript((keys) => {
   for (const k of keys) localStorage.setItem(k.slice(0, -1), '{"done":[0,1]}');

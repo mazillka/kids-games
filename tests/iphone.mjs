@@ -28,7 +28,7 @@ const bad = [];
 const browser = await webkit.launch();
 
 async function open(device, path) {
-  const context = await browser.newContext({ ...devices[device], serviceWorkers: 'block' }),
+  const context = await browser.newContext({ ...devices[device], locale: 'uk-UA', serviceWorkers: 'block' }),
     page = await context.newPage(),
     t0 = Date.now(),
     wrong = (what) => bad.push(`${device} /${path}: ${what}`);
