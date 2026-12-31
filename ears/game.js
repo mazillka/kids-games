@@ -93,7 +93,12 @@ LEVELS.plots = [
     'Ліс затих, і раптом щось почулося.',
     'The forest went quiet, and then there was a sound.',
   ],
-  ['Відлуння в горах', 'An Echo in the Mountains', 'У горах кожен звук чути двічі.', 'In the mountains you hear every sound twice.'],
+  [
+    'Відлуння в горах',
+    'An Echo in the Mountains',
+    'У горах кожен звук чути двічі.',
+    'In the mountains you hear every sound twice.',
+  ],
   ['Хто прийшов?', 'Who Is It?', 'Хтось іде сюди й голосно гукає.', 'Somebody is coming and calling loudly.'],
   ['Найуважніші вушка', 'The Sharpest Ears', 'Такі вушка чують усе на світі.', 'Ears like these can hear everything.'],
 ];

@@ -99,12 +99,7 @@ LEVELS.plots = [
   ],
   ['Галасливий вокзал', 'The Noisy Station', 'На вокзалі сьогодні дуже галасливо.', 'The station is very noisy today.'],
   ['Потяг до моря', 'The Train to the Sea', 'Потяг вирушає до теплого моря.', 'The train is leaving for the warm sea.'],
-  [
-    'Гірський потяг',
-    'The Mountain Train',
-    'У горах чекають на наш потяг.',
-    'They are waiting for our train in the mountains.',
-  ],
+  ['Гірський потяг', 'The Mountain Train', 'У горах чекають на наш потяг.', 'They are waiting for our train in the mountains.'],
   ['Плутанина на пероні', 'A Mix-Up on the Platform', 'На пероні все переплуталося.', 'Everything got mixed up on the platform.'],
   ['Тихий експрес', 'The Quiet Express', 'Цей експрес їде тихо-тихо.', 'This express goes very quietly.'],
   ['Святковий потяг', 'The Party Train', 'Цей потяг їде на свято.', 'This train is going to a party.'],

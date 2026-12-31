@@ -77,7 +77,12 @@ LEVELS.plots = [
   ['Літери втекли', 'The Runaway Letters', 'Літери втекли зі сторінки погуляти.', 'The letters ran off the page for a walk.'],
   ['Порожній напис', 'The Empty Sign', 'Під картинкою зник напис.', 'The word under the picture has disappeared.'],
   ['Абетковий суп', 'Alphabet Soup', 'У супі плавають літери.', 'Letters are swimming in the soup.'],
-  ['Лист без слів', 'A Letter without Words', 'Тут лишилися самі картинки без слів.', 'Only pictures are left here, without words.'],
+  [
+    'Лист без слів',
+    'A Letter without Words',
+    'Тут лишилися самі картинки без слів.',
+    'Only pictures are left here, without words.',
+  ],
   ['Вивіска', 'The Shop Sign', 'Вітер зірвав літери з вивіски.', 'The wind tore the letters off the sign.'],
   ['Літери сплять', 'The Sleepy Letters', 'Літери заснули, розбуди їх!', 'The letters fell asleep, so wake them up!'],
   ['Книжка з картинками', 'The Picture Book', 'Допиши слова в новій книжці.', 'Finish the words in the new book.'],
