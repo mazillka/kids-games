@@ -1,5 +1,6 @@
 /* Перебіг рівнів: титул, картка з проханням, гра, радість, картка «дякую».
    Гра з LEVELS.endless(n) має ще й безкінечний режим: n-те завдання живе під ключем 'free', поза списком рівнів, і наліпок не дає.
+   Поле say завдання (перше речення про нього) гра промовляє сама, бо картки між завданнями немає.
    Гра має LEVELS ({name, ask, end}), start(i), play(dt), place(), scene(), portrait(i, done), REST і наприкінці кличе levels('ключ'). */
 let mode = 'title', // title, card, play, joy
   /** @type {any} номер рівня або 'free' */
@@ -61,6 +62,7 @@ function another() {
   mode = 'play';
   idle = tm = 0;
   resize();
+  if (LEVELS.free.say) say(tr(...LEVELS.free.say));
 }
 function begin(i) {
   if (asleep()) {
@@ -154,6 +156,13 @@ const shuffled = (a) =>
     .map((v) => [Math.random(), v])
     .sort((a, b) => a[0] - b[0])
     .map((v) => v[1]);
+// колода: дає все по одному навмання й мішає знову, коли скінчиться
+const shuffleBag = (list) => {
+  let left = [];
+  return () => (left.length || (left = shuffled(list)), left.pop());
+};
+// завдання безкінечного режиму: на першій картці вступ і прохання, далі саме прохання
+const ongoing = (name, intro, say, level) => ({ ...level, name, say, ask: intro.map((t, i) => `${t} ${say[i]}`), end: name });
 // нерухомий малюнок: малюємо один раз, далі копіюємо, доки не зміниться ключ або розмір
 let stillKey, stillPic;
 function still(key, x, y, w, h, f, zoom = 1) {

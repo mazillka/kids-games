@@ -184,6 +184,28 @@ function pip(up = 0) {
   P('M-7 -10 Q0 -4 7 -10', null, INK, 3.5);
 }
 pip = sticker(pip, 4);
+// що просить Пуць; решта, заважає
+const wish = shuffleBag([
+    ['apple', 'Лови яблука!', 'Catch the apples!'],
+    ['berry', 'Лови суниці!', 'Catch the strawberries!'],
+    ['letter', 'Лови листи!', 'Catch the letters!'],
+    ['star', 'Лови зірки!', 'Catch the stars!'],
+    ['nut', 'Лови горіхи!', 'Catch the nuts!'],
+    ['melon', 'Лови кавуни!', 'Catch the melons!'],
+    ['duck', 'Лови качечок!', 'Pick up the ducklings!'],
+  ]),
+  trip = shuffleBag(['air', 'boat', 'rain']),
+  AWAY = { air: ['leaf', 'cloud'], boat: ['leaf', 'log'], rain: ['leaf', 'drop'] };
+LEVELS.endless = (n) => {
+  const [want, ...say] = wish(),
+    way = want == 'duck' ? 'boat' : trip(); // качечки живуть на воді
+  return ongoing(
+    ['Мандрівка без кінця', 'The Endless Trip'],
+    ['Пуць вирушає далеко-далеко.', 'Pip is off on a long, long trip.'],
+    say,
+    { want, way, other: AWAY[way], n: amount(4 + Math.min(n >> 1, 3)) },
+  );
+};
 let got = 0,
   items = [],
   next = 0,

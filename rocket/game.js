@@ -99,6 +99,26 @@ const LEVELS = [
     ],
   },
 ];
+// зірок більшає; синіх додаємо, коли дитина вже звикла
+const crew = shuffleBag(['mouse', 'hare', 'pig', 'fox', 'sheep', 'lion', 'elephant', 'bear', 'raccoon']),
+  some = (from, to) => from + ((Math.random() * (to - from + 1)) | 0);
+LEVELS.endless = (n) => {
+  const most = Math.min(7, amount(4) + (n >> 1)),
+    red = some(2, n > 2 ? Math.min(5, most) : most),
+    blue = n > 2 && n % 2 ? some(2, Math.min(4, most)) : 0;
+  return ongoing(
+    ['Ракети без кінця', 'Endless Rockets'],
+    [
+      'Друзі один за одним летять у космос. Запускай ракети, скільки хочеш!',
+      'One by one the friends fly to space. Launch as many rockets as you like!',
+    ],
+    [
+      `${red} ${red < 5 ? 'червоні' : 'червоних'}!` + (blue ? ` ${blue} блакитні!` : ''),
+      `${red} red stars!` + (blue ? ` ${blue} blue stars!` : ''),
+    ],
+    { want: [red, blue], dots: +(n < 2 || save.skill < 0), who: crew(), to: ['cloud', 'moon', 'cake', 'ring'][some(0, 3)] },
+  );
+};
 const HUE = ['#ff5d78', '#5fb4ea'];
 const starPath = 'M0 -30 L9 -10 L30 -8 L14 6 L19 27 L0 16 L-19 27 L-14 6 L-30 -8 L-9 -10Z';
 const gem = (c) => (P(starPath, c, INK, 5), E(-6, -6, 5, 5, '#ffffffaa'));

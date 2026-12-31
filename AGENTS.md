@@ -65,7 +65,7 @@ There is no build step for local work: `python -m http.server 8123`.
 - On the title count heights from `TH`, not `H`: it keeps the picture above the big button.
 - `LEVELS.shelf = true` turns the title into a shelf of big covers with names; then `LEVELS.draw(i)` fills a 360×300 field.
 - Speech and recordings go through the one player `playerOf()`: iPhone lets only the player started by a touch speak. No `new Audio()` in games.
-- `LEVELS.endless(n)` gives a game on `shared/levels.js` its endless mode; it must return a level like the others.
+- `LEVELS.endless(n)` gives a game on `shared/levels.js` its endless mode; it must return a level like the others. `ongoing(name, intro, say, level)` builds one and has the task spoken every time; `shuffleBag(list)` picks without repeats.
 - Sizes on the canvas come from the screen (`C`, `Z`); fixed ones are multiplied by `U`, so "Desktop site" mode stays readable.
 
 ## Before you finish

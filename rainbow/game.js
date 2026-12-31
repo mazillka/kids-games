@@ -125,6 +125,30 @@ const LEVELS = [
     ],
   },
 ];
+const pal = shuffleBag(['fox', 'bear', 'hare', 'pig', 'mouse', 'sheep', 'elephant', 'lion', 'raccoon']),
+  land0 = shuffleBag(['meadow', 'forest', 'beach', 'snow', 'night']);
+let saved = 'fox'; // врятований друг далі рятує сам
+LEVELS.endless = (n) => {
+  const hero = saved;
+  do saved = pal();
+  while (saved == hero);
+  const hard = Math.min(4, (n >> 1) + save.skill + 1);
+  return ongoing(
+    ['Веселка без кінця', 'Endless Rainbow'],
+    ['Хмаринки все йдуть і йдуть.', 'The clouds keep coming and coming.'],
+    ['Хтось сховався за хмаринками. Рятуй друга!', 'Someone is hiding behind the clouds. Save your friend!'],
+    {
+      who: hero,
+      friend: saved,
+      bg: land0(),
+      n: 6 + hard,
+      every: 2 - hard * 0.12,
+      run: 9.5 - hard * 0.4,
+      kinds: ['n', 'n', 'ns', 'nus', 'nsub'][hard],
+      gift: n % 2 ? 'sun' : 'snow',
+    },
+  );
+};
 const BG = {
   meadow: ['#bfe6fb', '#a5d987', '#86c96a'],
   forest: ['#c5ecdc', '#7fbf7a', '#5fa866'],

@@ -287,6 +287,23 @@ const LEVELS = [
     ],
   },
 ];
+// через раз: відома історія або хтось росте від найменшого до найбільшого
+const story = shuffleBag([...LEVELS]),
+  grower = shuffleBag(['pig', 'elephant', 'hare', 'lion', 'bear', 'sheep', 'mouse', 'fox', 'raccoon']);
+LEVELS.endless = (n) => {
+  const big = amount(4),
+    who = grower();
+  return ongoing(
+    ['Малюнки без кінця', 'Endless Pictures'],
+    ['Равлик Помалу знайшов цілу торбу малюнків.', 'Slowly the snail found a whole bag of pictures.'],
+    n % 2
+      ? ['Що спочатку, а що потім?', 'What comes first and what comes next?']
+      : ['Від найменшого до найбільшого!', 'From the smallest to the biggest!'],
+    n % 2
+      ? story()
+      : { s: Array.from({ length: big }, (_, i) => () => at(0, 44, 0.09 + (0.18 * i) / (big - 1), () => beast(who, 0.01))) },
+  );
+};
 let cards = [], // у якому порядку лежать картки внизу
   put = 0,
   misses = 0,

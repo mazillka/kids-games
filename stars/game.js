@@ -202,6 +202,33 @@ const LEVELS = [
     ],
   },
 ];
+// k вершин по колу; deep < 1 робить із кулі зірку: кожна друга вершина ближче до середини
+const ring = (k, deep = 1) =>
+    Array.from({ length: k }, (_, i) => {
+      const r = i % 2 ? 138 * deep : 138;
+      return [Math.sin((i * TAU) / k) * r, -Math.cos((i * TAU) / k) * r].map(Math.round);
+    }),
+  smile = () => (
+    eye(-24, -14, 9),
+    eye(24, -14, 9),
+    P('M-24 18 Q0 44 24 18', null, INK, 7),
+    E(-46, 14, 11, 7, '#ff9a8a'),
+    E(46, 14, 11, 7, '#ff9a8a')
+  ),
+  dots = () => ring(6).forEach(([x, y]) => E(x * 0.55, y * 0.55, 10, 10, '#fff8ea')),
+  hue = shuffleBag(['#ff6f91', '#ffb45e', '#ffd23f', '#58b56c', '#6fb6ff', '#c79bf0']),
+  picture0 = shuffleBag([...LEVELS]),
+  drawing = shuffleBag([
+    ...[5, 6, 7, 8, 9].map((k) => ({ pts: ring(k), more: smile })), // повітряні кулі
+    ...[8, 10, 12].flatMap((k) => [0.5, 0.75].map((deep) => ({ pts: ring(k, deep), more: deep > 0.5 ? smile : dots }))),
+  ]);
+LEVELS.endless = (n) =>
+  ongoing(
+    ['Зірки без кінця', 'Endless Stars'],
+    ['Блимчик знайшов ще багато зірок. З’єднуй їх по порядку!', 'Blink has found many more stars. Join them in order!'],
+    ['Що це буде?', 'What will it be?'],
+    n % 2 ? picture0() : { c: hue(), ...drawing() },
+  );
 let n = 0, // скільки зірок уже з'єднано
   S = 1,
   X = 0,
