@@ -109,9 +109,20 @@ nature snowflake
   .trim()
   .split('\n')
   .map((s) => [s.split(' ')[0], s.slice(s.indexOf(' ') + 1)]);
-// звичайні зібрано: далі ті самі друзі золоті, а потім веселкові, доки вистачить рівнів
+// звичайні зібрано: далі ті самі друзі золоті, потім веселкові, срібні й так далі, доки вистачить рівнів
 const PLAIN = ORDER.length;
 for (let i = 0; ORDER.length < STICKERS; i++) ORDER.push(ORDER[i]);
+// оздоби кіл: [промені, коло, назва]
+const TRIM = [
+  null,
+  [['#ffd23f'], '#ffe88a', 'золота', 'golden'],
+  [['#ff6f91', '#ffc62b', '#58b56c', '#6fb6ff'], '#c9b3f5', 'веселкова', 'rainbow'],
+  [['#c3cbdd'], '#e3e8f2', 'срібна', 'silver'],
+  [['#58b56c'], '#b9e6b4', 'смарагдова', 'emerald'],
+  [['#ef5b6e'], '#ffc2c9', 'рубінова', 'ruby'],
+  [['#4d9fe0'], '#bfe0f8', 'сапфірова', 'sapphire'],
+  [['#8f6fd0', '#ffd23f'], '#ded0f6', 'королівська', 'royal'],
+];
 const have = earned(),
   seen = +read('veselka-seen') || 0;
 document.title = document.querySelector('h1').textContent = tr('Мої наліпки', 'My Stickers');
@@ -123,35 +134,28 @@ $('count').textContent = have
       'Пройди рівень у будь-якій грі, і тут з’явиться перша наліпка!',
       'Finish a level in any game and your first sticker will be here!',
     );
-ORDER.forEach(([set, name], i) => {
+// показуємо зібране й тіні лише до кінця поточного кола: сотні малюнків одразу завеликі для телефона
+const shown = ORDER.slice(0, Math.ceil((have + 1) / PLAIN) * PLAIN),
+  px = shown.length > PLAIN * 3 ? 120 : 180;
+shown.forEach(([set, name], i) => {
   const [uk, en, draw] = SETS[set].find((c) => c[1] == name),
     word = tr(uk, en),
     b = document.createElement('button'),
-    c = document.createElement('canvas');
-  c.width = c.height = 180;
+    c = document.createElement('canvas'),
+    trim = TRIM[((i / PLAIN) | 0) % TRIM.length];
+  c.width = c.height = px;
   g = c.getContext('2d');
+  g.scale(px / 180, px / 180);
   g.lineCap = g.lineJoin = 'round';
-  const gold = i >= PLAIN,
-    bow = i >= PLAIN * 2;
-  if (gold) {
-    for (let k = 0; k < 12; k++)
-      at(
-        90,
-        90,
-        1.5,
-        () => P('M-9 0 L0 -58 L9 0Z', bow ? ['#ff6f91', '#ffc62b', '#58b56c', '#6fb6ff'][k % 4] : '#ffd23f'),
-        (k * TAU) / 12,
-      );
-    E(90, 90, 66, 66, bow ? '#c9b3f5' : '#ffe88a');
+  if (trim) {
+    for (let k = 0; k < 12; k++) at(90, 90, 1.5, () => P('M-9 0 L0 -58 L9 0Z', trim[0][k % trim[0].length]), (k * TAU) / 12);
+    E(90, 90, 66, 66, trim[1]);
     E(90, 90, 58, 58, '#fff6cf');
   }
-  at(90, 90, gold ? 1.1 : 1.5, draw);
+  at(90, 90, trim ? 1.1 : 1.5, draw);
   b.append(c);
   if (i < have) {
-    b.setAttribute(
-      'aria-label',
-      (bow ? tr('веселкова наліпка: ', 'rainbow sticker: ') : gold ? tr('золота наліпка: ', 'golden sticker: ') : '') + word,
-    );
+    b.setAttribute('aria-label', (trim ? tr(trim[2] + ' наліпка: ', trim[3] + ' sticker: ') : '') + word);
     if (i >= seen) b.className = 'new';
     b.onclick = () => {
       if (!calm) c.animate([{ transform: 'none' }, { transform: 'scale(1.2) rotate(-6deg)' }, { transform: 'none' }], 350);
