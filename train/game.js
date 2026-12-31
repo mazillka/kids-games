@@ -194,48 +194,12 @@ function cargo(by, k, glad) {
   else if (by == 'shape') formed(k);
   else at(0, 46, 0.32, () => beast(k, glad ? 1 : 0));
 }
-const wheels = (...xs) =>
-  xs.forEach((x) =>
-    at(
-      x,
-      -14,
-      1,
-      () => (E(0, 0, 14, 14, '#454a63'), P('M-7 0 H7 M0 -7 V7', null, '#c9d3e6', 4)),
-      calm ? 0 : enter * 6 + go * go * 30,
-    ),
-  );
-const tub = sticker((c) => (P('M-52 -18 V-80 H52 V-18Z', c), P('M-60 -20 H60', null, '#5b6180', 9), wheels(-32, 32)), 3.4);
 function wagon(by, k) {
   tub(by == 'box' ? HUE[k] : by == 'shape' ? '#6fb6c9' : '#b98ad9');
   if (by == 'box') return;
   E(0, -50, 28, 26, '#fff8ea');
   if (by == 'shape') at(0, -50, 0.52, () => FORM[k](INK));
-  else {
-    g.save();
-    g.beginPath();
-    g.ellipse(0, -50, 27, 25, 0, 0, TAU);
-    g.clip();
-    at(0, -3, 0.22, () => beast(k));
-    g.restore();
-  }
-}
-const engine = sticker(() => {
-  P('M-62 -22 V-118 H-2 V-22Z', '#e8473f');
-  P('M-70 -118 H6', null, '#7d3630', 12);
-  P('M-2 -22 V-74 H52 Q66 -72 66 -48 Q66 -24 52 -22Z', '#4d9fe0');
-  P('M26 -74 L22 -104 H48 L44 -74Z', '#454a63');
-  P('M-50 -66 V-106 H-14 V-66Z', '#bfe3f8');
-  E(66, -48, 7, 11, '#ffd23f');
-  P('M-66 -22 H72 L84 -6 H60', '#ffcb3d');
-  wheels(-40, 0, 40);
-}, 3.4);
-function driver() {
-  g.save();
-  g.beginPath();
-  g.rect(-50, -106, 36, 40);
-  g.clip();
-  at(-32, -30, 0.21, () => beast('bear', mode == 'joy' ? 1 : 0));
-  g.restore();
+  else pass(k);
 }
 function train(L, glad, puff) {
   const n = L.cars.length;
@@ -261,13 +225,6 @@ function train(L, glad, puff) {
     driver();
   });
 }
-const whistlePic = () => (
-  P('M0 -34 V-14', null, '#8a5f3c', 7),
-  E(0, 6, 25, 23, '#ffd23f'),
-  P('M-34 26 H34', null, '#ffcb3d', 13),
-  E(0, 36, 8, 8, '#8a5f3c')
-);
-const bell = sticker(whistlePic, 3.6);
 function world(y, night) {
   g.fillStyle = night ? '#3a4683' : '#c4e8fb';
   g.fillRect(0, 0, W, H);
@@ -291,6 +248,7 @@ function scene() {
   const L = lvl(),
     joy = mode == 'joy',
     back = joy ? Math.max(0, 1 - tm * 1.1) : 1 - enter;
+  roll = calm ? 0 : enter * 6 + go * go * 30;
   world(RY, L.name[1] == 'The night train');
   const x = W / 2 - (long() * S) / 2 - (calm ? 0 : back ** 2 * W * 1.4) + (joy ? 0 : go * go * W * 1.5);
   at(x, RY - (joy && !calm ? Math.abs(Math.sin(T * 7)) * 3 : 0), S, () => train(L, joy, go || joy || enter < 1));

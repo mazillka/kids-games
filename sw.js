@@ -14,6 +14,7 @@ const PAGES = [
     'umbrella/',
     'fire/',
     'train/',
+    'rails/',
     'machines/',
     'paint/',
     'order/',

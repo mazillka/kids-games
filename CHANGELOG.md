@@ -11,7 +11,7 @@ Everything that differs between the original `Киця Веселка v2.html` a
 | Bosses | Witch | Witch and Gnome King |
 | Languages | Ukrainian | Ukrainian and English |
 | Works offline / installs as an app | No | Yes |
-| Games | 1 | 35 (one is hidden), with a page to choose from |
+| Games | 1 | 36 (one is hidden), with a page to choose from |
 | Game file | 175 KB | about 340 KB, and 70 to 170 KB for each new game |
 
 ## New games
@@ -32,6 +32,7 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 - **Ready for Lift-off:** count stars into the rocket, up to 5 and 4 at once, and press the red button. 8 levels.
 - **The Fire Crew:** hold a finger where the water should go and put out the cheeky little flames. For children from 3. 8 levels and “Without End”.
 - **The Choo-Choo Train:** drag boxes and passengers into their wagons by colour, picture or shape, then press the whistle. For children from 3. 8 levels and “Without End”.
+- **Drive the Train:** hold the green button to go, let go to stop at the stations, wait at the red light, wake the sheep with the whistle and choose the track at the fork. Whoever goes too far rolls back by itself. For children from 3. 8 levels and “Without End”.
 - **The Truck Wash:** rub the mud off and find out which machine is hiding: a digger, a dump truck, a tractor and more. For children from 3. 8 levels and “Without End”.
 - **“Without End” in five more games:** the rocket, the firefly, the umbrella, the rainbow and “What Comes Next?”.
 - **The Party Garland:** continue the pattern of toys and the tree lights up. 7 levels.
@@ -92,7 +93,7 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 - **TV mode:** settings explain how to show the phone on a TV through Chromecast or AirPlay. In this mode every game goes sideways on the full screen after the first touch, and the screen stays lit.
 - **Update button in the settings:** downloads the newest games at once. Progress stays, and without a connection the old copy keeps working.
 - **QR code in the settings:** point another phone’s camera at it to open the games there.
-- **Golden stickers:** the album now has a sticker for every level, 279 in all. After the first 104 the same friends come in gold, then in rainbow colours.
+- **Golden stickers:** the album now has a sticker for every level, 287 in all. After the first 104 the same friends come in gold, then in rainbow colours.
 - **Reading aloud from the start:** tasks and praise are read without any settings, and names on cards are always spoken. Only the sound button silences them. A game first loads only its own part of the voice (about 1 to 2 MB), the rest comes quietly later; settings show how much is ready for playing without the internet. A speaker button on every task repeats it.
 - **The long-press menu of the browser** is off on every page, so the gear for parents opens reliably.
 - **Faster drawing:** still pictures in the Bible stories, tales, cards and jigsaw are drawn once and then copied, and the rain in Noah’s Ark no longer slows the game.
@@ -191,7 +192,7 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 - It has a public GitHub repo and a live page.
 - Pages of all games share one template, and picture styles are described in one table. The main page became 40% smaller.
 - The code is split into readable files under `js/`; GitHub joins them into one page for players.
-- There are 816 automatic tests and a README. The site updates only when every test passes.
+- There are 831 automatic tests and a README. The site updates only when every test passes.
 
 ## Not changed
 

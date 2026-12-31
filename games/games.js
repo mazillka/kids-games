@@ -18,6 +18,7 @@ const ABOUT = {
   stars: ['З’єднуй зірки за числами й оживляй малюнки', 'Join the stars by numbers and wake up the pictures'],
   fire: ['Лий воду на вогники-пустуни', 'Pour water on the cheeky flames'],
   train: ['Посади всіх у вагони й дай гудок', 'Fill the wagons and blow the whistle'],
+  rails: ['Їдь, гальмуй на станціях і гуди', 'Go, stop at the stations and blow the whistle'],
   machines: ['Змий болото й дізнайся, яка машина під ним', 'Wash the mud off and see which machine it is'],
   umbrella: ['Лети, пливи й лови все потрібне', 'Fly, sail and catch what you need'],
   paint: ['Вибирай фарбу й розмальовуй друзів', 'Choose a colour and paint your friends'],
