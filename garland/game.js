@@ -98,6 +98,32 @@ const LEVELS = [
   },
 ];
 LEVELS.task = ['Продовж візерунок на гірлянді!', 'Carry on the pattern on the garland!'];
+// історії нових рівнів: назва, name, про що, about
+LEVELS.plots = [
+  ['Перша гірлянда', 'The First Garland', 'Дістаємо прикраси з коробки.', 'We are taking the decorations out of the box.'],
+  [
+    'Перерваний візерунок',
+    'The Broken Pattern',
+    'Гірлянда розірвалася, і візерунок урвався.',
+    'The garland tore, and the pattern stopped.',
+  ],
+  [
+    'Гості з лісу',
+    'Guests from the Forest',
+    'Гості з лісу принесли прикраси.',
+    'Guests from the forest have brought decorations.',
+  ],
+  ['Перший сніг', 'The First Snow', 'Падає сніг, час прикрашати ялинку.', 'It is snowing, time to decorate the tree.'],
+  ['Заплутані нитки', 'The Tangled Threads', 'Кошенята заплутали всю гірлянду.', 'The kittens have tangled the garland.'],
+  ['Довга гірлянда', 'The Long Garland', 'Ця гірлянда буде найдовша.', 'This garland will be the longest.'],
+  ['Святковий вечір', 'The Festive Evening', 'Скоро засвітяться всі вогники.', 'Soon all the lights will come on.'],
+  [
+    'Свято починається',
+    'The Party Begins',
+    'Лишилося зовсім трохи, і почнеться свято.',
+    'Just a little more, and the party will begin.',
+  ],
+];
 LEVELS.endless = (n) => {
   const p = shuffled(n < 2 ? ['ab', 'aab', 'abb'] : ['aab', 'abc', 'aabb', 'abcb', 'abb'])[0],
     len = Math.min(10, p.length + 4 + (n >> 1));

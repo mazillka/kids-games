@@ -138,6 +138,27 @@ let phase = 'listen', // listen: жабки співають, sing: черга �
   frogs = [],
   S = 1;
 LEVELS.task = ['Послухай жабок і повтори їхню пісню!', 'Listen to the frogs and repeat their song!'];
+// історії нових рівнів: назва, name, про що, about
+LEVELS.plots = [
+  ['Перша репетиція', 'The First Rehearsal', 'Жабки збираються на репетицію.', 'The frogs are meeting for a rehearsal.'],
+  ['Колискова ставку', 'The Pond Lullaby', 'Жабки співають рибкам перед сном.', 'The frogs are singing to the fish before bed.'],
+  ['Пісня для місяця', 'A Song for the Moon', 'Місяць вийшов послухати жабок.', 'The moon has come out to hear the frogs.'],
+  ['Гості з річки', 'Guests from the River', 'З річки припливли нові слухачі.', 'New listeners have come from the river.'],
+  ['Відлуння', 'The Echo', 'Над ставком живе веселе відлуння.', 'A cheerful echo lives over the pond.'],
+  ['Пісня під дощем', 'A Song in the Rain', 'Краплі стукають, а жабки співають.', 'The drops tap, and the frogs sing along.'],
+  [
+    'День народження ставка',
+    'The Pond’s Birthday',
+    'Ставок сьогодні святкує день народження.',
+    'The pond is having its birthday today.',
+  ],
+  [
+    'Нічний концерт',
+    'The Night Concert',
+    'На нічний концерт прийшов увесь ліс.',
+    'The whole forest has come to the night concert.',
+  ],
+];
 LEVELS.endless = (n) => {
   const frogs = Math.min(5, 3 + (n >> 1)),
     notes = [(Math.random() * frogs) | 0];

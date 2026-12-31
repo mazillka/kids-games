@@ -76,6 +76,27 @@ const LEVELS = [
   },
 ];
 LEVELS.task = ['Слухай уважно й відповідай!', 'Listen carefully and answer!'];
+// історії нових рівнів: назва, name, про що, about
+LEVELS.plots = [
+  ['Що там шумить?', 'What Is That Noise?', 'За деревами щось чути.', 'There is a sound behind the trees.'],
+  [
+    'Лісовий оркестр',
+    'The Forest Band',
+    'Лісовий оркестр готується до концерту.',
+    'The forest band is getting ready for a concert.',
+  ],
+  ['З заплющеними очима', 'With Eyes Closed', 'Заплющ очі й нашорош вушка.', 'Close your eyes and prick up your ears.'],
+  ['Вушка на прогулянці', 'Ears on a Walk', 'Зайчик іде лісом і слухає.', 'The rabbit is walking in the forest and listening.'],
+  [
+    'Тиша в лісі',
+    'Silence in the Forest',
+    'Ліс затих, і раптом щось почулося.',
+    'The forest went quiet, and then there was a sound.',
+  ],
+  ['Відлуння в горах', 'An Echo in the Mountains', 'У горах кожен звук чути двічі.', 'In the mountains you hear every sound twice.'],
+  ['Хто прийшов?', 'Who Is It?', 'Хтось іде сюди й голосно гукає.', 'Somebody is coming and calling loudly.'],
+  ['Найуважніші вушка', 'The Sharpest Ears', 'Такі вушка чують усе на світі.', 'Ears like these can hear everything.'],
+];
 LEVELS.endless = (n) => ({
   k: shuffled(['who', 'loud', 'first', 'high']),
   n: Math.min(4, 2 + (n >> 1)),

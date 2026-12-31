@@ -147,6 +147,17 @@ const LEVELS = [
 ];
 const visit = shuffleBag([...LEVELS]),
   guest = shuffleBag(['hare', 'mouse', 'pig', 'fox', 'sheep', 'raccoon', 'bear', 'lion']);
+// історії нових рівнів: назва, name, про що, about
+LEVELS.plots = [
+  ['Ранкова тривога', 'The Morning Alarm', 'Дзвінок розбудив пожежну команду.', 'A call has woken up the fire crew.'],
+  ['Дим за пагорбом', 'Smoke behind the Hill', 'За пагорбом видно дим.', 'There is smoke behind the hill.'],
+  ['Пустотливі вогники', 'The Playful Flames', 'Вогники знову втекли гратися.', 'The flames have run off to play again.'],
+  ['Допомога сусідам', 'Helping the Neighbours', 'Сусіди махають: сюди, сюди!', 'The neighbours are waving: over here!'],
+  ['Гаряче літо', 'A Hot Summer', 'Літо гаряче, тож роботи багато.', 'The summer is hot, so there is a lot of work.'],
+  ['Нова сирена', 'The New Siren', 'Сьогодні випробуємо нову сирену.', 'Today we are trying out the new siren.'],
+  ['Дуже смілива команда', 'A Very Brave Crew', 'Смілива команда вже одягає шоломи.', 'The brave crew is putting on helmets.'],
+  ['Останній вогник', 'The Last Little Flame', 'Не пропусти жодного вогника.', 'Do not miss a single flame.'],
+];
 LEVELS.endless = (n) => {
   const L = visit();
   return ongoing(

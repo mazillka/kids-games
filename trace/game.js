@@ -129,6 +129,17 @@ const wavy = (rows, waves) => {
     }
   return d;
 };
+// історії нових рівнів: назва, name, про що, about
+LEVELS.plots = [
+  ['Нова стежка', 'The New Path', 'У траві протоптали нову стежку.', 'There is a new path in the grass.'],
+  ['Загублена дорога', 'Lost on the Way', 'Друг забув, куди йти.', 'A friend has forgotten which way to go.'],
+  ['Туманний ранок', 'A Foggy Morning', 'У тумані дорогу ледь видно.', 'You can hardly see the way in the fog.'],
+  ['До смачного', 'Off to Something Nice', 'Попереду чекає щось приємне.', 'Something nice is waiting ahead.'],
+  ['Крута стежка', 'The Twisty Path', 'Ця стежка дуже покручена.', 'This path is very twisty.'],
+  ['За слідами', 'Following the Tracks', 'Хтось лишив сліди на стежці.', 'Somebody has left tracks on the path.'],
+  ['Вузенька стежка', 'The Narrow Path', 'Стежка вузенька, тож не поспішай.', 'The path is narrow, so take your time.'],
+  ['Довга мандрівка', 'The Long Trip', 'Цього разу мета далеченько.', 'This time the goal is quite far away.'],
+];
 LEVELS.endless = (n) => {
   const { who, goal, bg, road } = any(LEVELS.slice(0, tales0));
   return {

@@ -86,6 +86,27 @@ const request = (w) => {
   return tr(`Злови ${before(0)}рибку${after(0)}!`, `Catch a ${before(1)}fish${after(1)}!`);
 };
 LEVELS.task = ['Слухай, яку рибку просить ведмедик, і злови її!', 'Listen for the fish Bear wants and catch it!'];
+// історії нових рівнів: назва, name, про що, about
+LEVELS.plots = [
+  ['Ранковий туман', 'Morning Mist', 'Над річкою стелиться туман.', 'There is mist over the river.'],
+  ['Риба грає', 'The Fish Are Playing', 'Рибки сьогодні дуже веселі.', 'The fish are very cheerful today.'],
+  ['Тиха затока', 'The Quiet Bay', 'У тихій затоці багато рибок.', 'There are many fish in the quiet bay.'],
+  [
+    'Вередливий ведмедик',
+    'The Fussy Bear',
+    'Сьогодні ведмедикові годиться не кожна.',
+    'Today not every fish will do for the bear.',
+  ],
+  ['Хитра рибка', 'The Clever Fish', 'Хитра рибка вертить хвостиком.', 'A clever fish is wagging its tail.'],
+  ['Після дощу', 'After the Rain', 'Після дощу рибки підпливають ближче.', 'After the rain the fish swim closer.'],
+  [
+    'Сусіди на березі',
+    'Neighbours on the Bank',
+    'Сусіди прийшли подивитися на риболовлю.',
+    'The neighbours have come to watch the fishing.',
+  ],
+  ['Останні рибки', 'The Last Fish', 'Лишилося зловити зовсім небагато.', 'There are only a few left to catch.'],
+];
 LEVELS.endless = (n) => {
   const any = shuffled([
     ...['red', 'yellow', 'green', 'blue', 'purple'].map((c) => ({ c })),

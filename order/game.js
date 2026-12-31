@@ -290,6 +290,32 @@ const LEVELS = [
 // через раз: відома історія або хтось росте від найменшого до найбільшого
 const story = shuffleBag([...LEVELS]),
   grower = shuffleBag(['pig', 'elephant', 'hare', 'lion', 'bear', 'sheep', 'mouse', 'fox', 'raccoon']);
+// історії нових рівнів: назва, name, про що, about
+LEVELS.plots = [
+  ['Розсипані малюнки', 'The Scattered Pictures', 'Малюнки впали й переплуталися.', 'The pictures fell and got mixed up.'],
+  [
+    'Повільна прогулянка',
+    'A Slow Walk',
+    'Равлик нікуди не поспішає й усе помічає.',
+    'The snail is in no hurry and notices everything.',
+  ],
+  ['Книжка без сторінок', 'The Book without Pages', 'З книжки випали сторінки.', 'The pages fell out of the book.'],
+  [
+    'Равликова полиця',
+    'The Snail’s Shelf',
+    'На полиці все має стояти по порядку.',
+    'Everything on the shelf must stand in order.',
+  ],
+  [
+    'Мудре питання',
+    'A Wise Question',
+    'Равлик довго думав і поставив питання.',
+    'The snail thought for a long time and asked a question.',
+  ],
+  ['Розумний ранок', 'A Clever Morning', 'Зранку думається найкраще.', 'Morning is the best time to think.'],
+  ['Плутаний день', 'A Muddled Day', 'Сьогодні все стоїть не на своїх місцях.', 'Today nothing is in its right place.'],
+  ['Равликів альбом', 'The Snail’s Album', 'Равлик складає новий альбом.', 'The snail is making a new album.'],
+];
 LEVELS.endless = (n) => {
   const big = amount(4),
     who = grower();

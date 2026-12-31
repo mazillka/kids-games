@@ -89,6 +89,22 @@ const PAINT = [
 const OWN = { dump: 5, digger: 0, police: 2, tractor: 3, mixer: 4, doctor: 1, dozer: 0, crane: 1 };
 const hidden = shuffleBag([...LEVELS]),
   coat = shuffleBag([...PAINT.keys()]);
+// історії нових рівнів: назва, name, про що, about
+LEVELS.plots = [
+  [
+    'Після будівництва',
+    'After the Building Site',
+    'На будівництві було багато болота.',
+    'There was a lot of mud at the building site.',
+  ],
+  ['Черга на мийку', 'A Line at the Wash', 'До мийки під’їхав новий гість.', 'A new visitor has come to the wash.'],
+  ['Сільська дорога', 'The Country Road', 'На сільській дорозі самі калюжі.', 'The country road is full of puddles.'],
+  ['Перед парадом', 'Before the Parade', 'На параді машини мають блищати.', 'Cars must shine at the parade.'],
+  ['Болотяна загадка', 'The Muddy Riddle', 'Під болотом нічого не видно.', 'You cannot see a thing under the mud.'],
+  ['Робочий день', 'A Working Day', 'Машина важко працювала цілий день.', 'The machine has worked hard all day.'],
+  ['Весняна відлига', 'The Spring Thaw', 'Сніг розтанув, і всюди болото.', 'The snow has melted, and there is mud everywhere.'],
+  ['Чисто до блиску', 'Shiny Clean', 'Сьогодні миємо до блиску.', 'Today we wash until it shines.'],
+];
 LEVELS.endless = () =>
   ongoing(
     ['Мийка без кінця', 'Endless Wash'],

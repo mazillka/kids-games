@@ -162,6 +162,32 @@ const HOME4 = {
 const BOOKS = Object.fromEntries(['#ef4b45', '#4d9fe0', '#58b56c', '#a06fd6'].map((c) => [c, book(c)]));
 for (const k in HOME4) HOME4[k].draw = pic(HOME4[k].draw, 3);
 LEVELS.task = ['Розклади речі по місцях!', 'Put the things in their places!'];
+// історії нових рівнів: назва, name, про що, about
+LEVELS.plots = [
+  ['Після гри', 'After Playing', 'Гра скінчилася, а речі лежать усюди.', 'The game is over, and things are lying everywhere.'],
+  [
+    'Гості на порозі',
+    'Guests at the Door',
+    'Скоро прийдуть гості, а в кімнаті безлад.',
+    'Guests are coming soon, and the room is a mess.',
+  ],
+  ['Де мій капець?', 'Where Is My Slipper?', 'Під купою речей загубився капець.', 'A slipper is lost under a pile of things.'],
+  [
+    'Після прогулянки',
+    'After the Walk',
+    'Усі прийшли з прогулянки й покидали речі.',
+    'Everybody came back from a walk and dropped their things.',
+  ],
+  [
+    'Переїзд',
+    'Moving House',
+    'Коробки розпаковано, лишилося все розкласти.',
+    'The boxes are open, now everything needs a place.',
+  ],
+  ['Генеральне прибирання', 'The Big Clean-Up', 'Сьогодні прибирає весь ліс.', 'Today the whole forest is tidying up.'],
+  ['Вечір без безладу', 'A Tidy Evening', 'Перед сном кімната має відпочити.', 'Before bedtime the room needs a rest.'],
+  ['Сюрприз для мами', 'A Surprise for Mum', 'Мама повернеться, а в кімнаті чисто!', 'Mum will come home to a clean room!'],
+];
 LEVELS.endless = (n) => ({
   to: shuffled(Object.keys(HOME4)).slice(0, Math.min(4, 2 + (n >> 1))),
   n: 2 + (n % 2),

@@ -270,6 +270,42 @@ function open(map) {
   walk(0, 0);
   return map.every((row, r) => row.every((c, x) => !/[otF]/.test(c) || seen.has(r * 9 + x)));
 }
+// історії нових рівнів: назва, name, про що, about
+LEVELS.plots = [
+  [
+    'Дірява кишеня',
+    'The Pocket with a Hole',
+    'Усе випало з дірявої кишені просто в нірку.',
+    'Everything fell out of a torn pocket, right into a burrow.',
+  ],
+  ['Після дощу', 'After the Rain', 'Дощ змив речі глибоко під землю.', 'The rain washed things deep into the ground.'],
+  [
+    'Пустун-вітер',
+    'The Naughty Wind',
+    'Вітер розкидав речі, а земля їх засипала.',
+    'The wind scattered things, and the soil covered them.',
+  ],
+  ['Старий тунель', 'The Old Tunnel', 'У старому тунелі хтось забув свої речі.', 'Somebody left their things in the old tunnel.'],
+  [
+    'Перед святом',
+    'Before the Party',
+    'Скоро свято, а потрібні речі пропали.',
+    'The party is soon, but the things for it are gone.',
+  ],
+  [
+    'Сонна мурашка',
+    'The Sleepy Ant',
+    'Сонна мурашка заховала речі й забула де.',
+    'A sleepy ant hid some things and forgot where.',
+  ],
+  [
+    'Глибока нірка',
+    'The Deep Burrow',
+    'Друг не дістане речей із глибокої нірки.',
+    'A friend cannot reach the things in the deep burrow.',
+  ],
+  ['Мапа скарбів', 'The Treasure Map', 'На старій мапі намальовано багато хрестиків.', 'There are many crosses on the old map.'],
+];
 const save = { done: [], gems: [] };
 {
   addGrades(LEVELS, json('zoryk'), [

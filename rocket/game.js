@@ -102,6 +102,17 @@ const LEVELS = [
 // зірок більшає; синіх додаємо, коли дитина вже звикла
 const crew = shuffleBag(['mouse', 'hare', 'pig', 'fox', 'sheep', 'lion', 'elephant', 'bear', 'raccoon']),
   some = (from, to) => from + ((Math.random() * (to - from + 1)) | 0);
+// історії нових рівнів: назва, name, про що, about
+LEVELS.plots = [
+  ['Ракета готова', 'The Rocket Is Ready', 'Ракета вже стоїть на старті.', 'The rocket is standing on the launch pad.'],
+  ['Політ на Місяць', 'A Flight to the Moon', 'На Місяці чекають на гостей.', 'They are waiting for guests on the Moon.'],
+  ['Зоряна пошта', 'The Star Post', 'Ракета везе листи до зірок.', 'The rocket is carrying letters to the stars.'],
+  ['Космічна прогулянка', 'A Walk in Space', 'Надворі ніч, саме час летіти.', 'It is night outside, just the time to fly.'],
+  ['Гість із Марса', 'A Guest from Mars', 'На Марсі сьогодні свято.', 'There is a party on Mars today.'],
+  ['Комета', 'The Comet', 'Повз нас пролетіла швидка комета.', 'A fast comet has just flown past us.'],
+  ['Кільця Сатурна', 'The Rings of Saturn', 'Летимо дивитися на кільця Сатурна.', 'We are flying to see the rings of Saturn.'],
+  ['Далека планета', 'A Faraway Planet', 'Далека планета блимає нам вогником.', 'A faraway planet is blinking at us.'],
+];
 LEVELS.endless = (n) => {
   const most = Math.min(7, amount(4) + (n >> 1)),
     red = some(2, n > 2 ? Math.min(5, most) : most),

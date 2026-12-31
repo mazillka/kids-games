@@ -79,6 +79,27 @@ const LEVELS = [
 ];
 const guest = shuffleBag(['hare', 'elephant', 'fox', 'pig', 'mouse', 'lion', 'raccoon']),
   extra = shuffleBag(['sheep', 'light', 'fork', 'tunnel', 'bridge']);
+// історії нових рівнів: назва, name, про що, about
+LEVELS.plots = [
+  ['Перша зміна', 'The First Shift', 'Сьогодні потяг ведеш ти.', 'Today you are driving the train.'],
+  [
+    'Ранок на станції',
+    'Morning at the Station',
+    'На станціях уже виглядають потяг.',
+    'People at the stations are looking out for the train.',
+  ],
+  ['Через ліс', 'Through the Forest', 'Дорога в’ється між деревами.', 'The track winds between the trees.'],
+  ['Час обіду', 'Lunch Time', 'Усі поспішають додому на обід.', 'Everybody is hurrying home for lunch.'],
+  ['Гірські рейки', 'Mountain Rails', 'Рейки підіймаються до самих гір.', 'The rails climb up to the mountains.'],
+  ['Уважний машиніст', 'The Careful Driver', 'Уважний машиніст бачить усе попереду.', 'A careful driver sees everything ahead.'],
+  ['Дорога додому', 'The Way Home', 'Друзі втомилися й хочуть додому.', 'The friends are tired and want to go home.'],
+  [
+    'Крізь усю країну',
+    'Across the Whole Country',
+    'Цього разу їдемо через усю країну.',
+    'This time we are crossing the whole country.',
+  ],
+];
 LEVELS.endless = (n) => {
   const thing = () => {
     const k = extra();

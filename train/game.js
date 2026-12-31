@@ -89,6 +89,27 @@ const HUE = { red: '#ef5350', blue: '#4d9fe0', yellow: '#ffcb3d', green: '#58b56
     shape: ['circle', 'square', 'triangle', 'star'],
   },
   turn = shuffleBag(['box', 'beast', 'shape']);
+// історії нових рівнів: назва, name, про що, about
+LEVELS.plots = [
+  [
+    'Ранковий потяг',
+    'The Morning Train',
+    'Сонце встає, і потяг уже гуде.',
+    'The sun is rising, and the train is already humming.',
+  ],
+  ['Галасливий вокзал', 'The Noisy Station', 'На вокзалі сьогодні дуже галасливо.', 'The station is very noisy today.'],
+  ['Потяг до моря', 'The Train to the Sea', 'Потяг вирушає до теплого моря.', 'The train is leaving for the warm sea.'],
+  [
+    'Гірський потяг',
+    'The Mountain Train',
+    'У горах чекають на наш потяг.',
+    'They are waiting for our train in the mountains.',
+  ],
+  ['Плутанина на пероні', 'A Mix-Up on the Platform', 'На пероні все переплуталося.', 'Everything got mixed up on the platform.'],
+  ['Тихий експрес', 'The Quiet Express', 'Цей експрес їде тихо-тихо.', 'This express goes very quietly.'],
+  ['Святковий потяг', 'The Party Train', 'Цей потяг їде на свято.', 'This train is going to a party.'],
+  ['Далека дорога', 'A Long Way', 'Попереду дуже далека дорога.', 'There is a very long way ahead.'],
+];
 LEVELS.endless = (n, high) => {
   const by = turn(),
     cars = shuffled(KINDS[by]).slice(0, Math.min(high ? 4 : 3, amount(2 + (n > 3 ? 1 : 0) + (high ? 1 : 0)))),

@@ -75,8 +75,8 @@ function compose(i) {
     k = stepIn(i);
   if (!t) return;
   const L = (LEVELS.craft ?? LEVELS.endless)(t == 1 ? 1 + (k >> 1) : 5 + k, t == 2),
-    { name, end, ask } = LEVELS[i];
-  LEVELS[i] = { ...L, name, end, ask: L.say ?? ask };
+    { name, end, plot } = LEVELS[i];
+  LEVELS[i] = { ...L, name, end, plot, ask: both(plot, L.say ?? LEVELS.task) };
 }
 function begin(i) {
   if (asleep()) {

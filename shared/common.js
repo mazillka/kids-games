@@ -125,7 +125,7 @@ const voice = () =>
 /* Записані голоси: voice/<ім'я>/<частина>.bin, siren українською, heart англійською. Кожна гра має свою частину; shared — спільні фрази, names — назви карток. Гра
    одразу бере лише свої частини, решта завантажується тихо, щоб усе звучало й без інтернету. На початку файлу чотири байти
    довжини, далі { речення: [звідки, скільки] } і самі mp3. */
-const VOICE = '?12'; // після перезапису голосів збільшити
+const VOICE = '?13'; // після перезапису голосів збільшити
 let who = read('veselka-voice') == 'phone' ? 'phone' : 'recorded', // голос самого телефона чи записаний
   pack = null, // { речення: звук }
   jobs = [], // завантаження, що тривають, одне за одним
@@ -396,6 +396,26 @@ const TITLES = {
   ears: ['Вушка на маківці', 'Listening Ears'],
   bubble: ['Тихі бульбашки', 'Quiet Bubbles'], // рівнів тут немає, тож і наліпок теж
 };
+// з якого віку гра зрозуміла; решта від трьох років
+const SINCE = {
+    4: 'zoryk rainbow ark choir flower nanny trace fishing ears tales bible deeds garland piano',
+    5: 'words sums stars order clock rocket',
+  },
+  fromAge = (k) => +(Object.keys(SINCE).find((a) => SINCE[a].split(' ').includes(k)) ?? 3),
+  // скільки рівнів історії гра отримала згодом (LEVELS.more)
+  /** @type {Record<string, number>} */
+  LATER = {};
+let years = [3, 4, 5].find((a) => a == +read('veselka-age')) ?? 0; // 0: вік не вказано
+const suits = (k) => !years || fromAge(k) <= years;
+// пройдене за складністю: [[скільки, з скількох], …]; у книжках і гаражі складності рівнів немає
+function byGrade(k) {
+  if (/^(garage|tales|bible|deeds)$/.test(k)) return null;
+  const first = STAGES[k] - 16 - (LATER[k] ?? 0),
+    n = [0, 0, 0];
+  for (const i of new Set([].concat(json(k)?.done ?? [])))
+    if (Number.isInteger(i) && i >= 0 && i < STAGES[k]) n[i < first || i >= first + 16 ? 0 : i < first + 8 ? 1 : 2]++;
+  return n.map((x, t) => [x, t ? 8 : STAGES[k] - 16]);
+}
 const passed = (k) => new Set([].concat(json(k)?.done ?? []).filter((i) => Number.isInteger(i) && i >= 0 && i < STAGES[k])).size,
   STICKERS = Object.values(STAGES).reduce((a, b) => a + b),
   earned = () =>

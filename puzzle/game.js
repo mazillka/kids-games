@@ -224,6 +224,42 @@ const SKIES = [
   ['#dff0fb', '#ffffff', '#e6eef8'],
 ];
 LEVELS.task = ['Склади картинку зі шматочків!', 'Put the picture together!'];
+// історії нових рівнів: назва, name, про що, about
+LEVELS.plots = [
+  ['Вітер у вікні', 'The Wind in the Window', 'Вітер розкидав картинку на шматочки.', 'The wind blew the picture into pieces.'],
+  [
+    'Подарунок у коробці',
+    'A Present in a Box',
+    'У подарунковій коробці лежать шматочки.',
+    'There are pieces inside the present box.',
+  ],
+  ['Стара скриня', 'The Old Chest', 'У старій скрині знайшлася картинка.', 'A picture was found in an old chest.'],
+  [
+    'Картина на стіну',
+    'A Picture for the Wall',
+    'На стіні порожньо, потрібна гарна картина.',
+    'The wall is empty and needs a nice picture.',
+  ],
+  [
+    'Листівка другу',
+    'A Postcard for a Friend',
+    'Складемо листівку й надішлемо другові.',
+    'Let’s make a postcard and send it to a friend.',
+  ],
+  [
+    'Кошенята гралися',
+    'The Kittens Played',
+    'Кошенята гралися й розсипали картинку.',
+    'The kittens were playing and scattered the picture.',
+  ],
+  [
+    'Майстерня художника',
+    'The Artist’s Workshop',
+    'Художник просить зібрати його картину.',
+    'The artist asks you to put a painting together.',
+  ],
+  ['Велика картина', 'The Big Painting', 'Сьогодні картина справді велика.', 'Today’s painting is really big.'],
+];
 LEVELS.endless = (n) => {
   const { c, r } = LEVELS[Math.max(0, Math.min(tales0 - 1, n + able()))],
     sky = shuffled(SKIES)[0],

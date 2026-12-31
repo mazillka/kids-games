@@ -107,6 +107,32 @@ const BG = {
 };
 const PETALS = ['#ff6f91', '#ffd23f', '#6fb6ff', '#a06fd6', '#ff9a3c', '#ffffff', '#ef4b45'];
 LEVELS.task = ['Знайди таку саму квітку!', 'Find the same flower!'];
+// історії нових рівнів: назва, name, про що, about
+LEVELS.plots = [
+  ['Ранкова роса', 'Morning Dew', 'На квітах блищить ранкова роса.', 'Morning dew is shining on the flowers.'],
+  ['Букет для мами', 'A Bouquet for Mum', 'Для букета потрібна особлива квітка.', 'The bouquet needs a special flower.'],
+  [
+    'Бджолина порада',
+    'The Bee’s Advice',
+    'Бджола знає, де росте потрібна квітка.',
+    'The bee knows where the right flower grows.',
+  ],
+  ['Чай для друзів', 'Tea for Friends', 'Із квітів буде смачний чай.', 'The flowers will make a tasty tea.'],
+  ['Квітковий віночок', 'The Flower Crown', 'У віночку бракує лише однієї квітки.', 'Only one flower is missing from the crown.'],
+  ['Рідкісна квітка', 'The Rare Flower', 'Така квітка росте не всюди.', 'This flower does not grow everywhere.'],
+  [
+    'Галявина після дощу',
+    'The Meadow after Rain',
+    'Після дощу розцвіло стільки квітів!',
+    'So many flowers have opened after the rain!',
+  ],
+  [
+    'Лісовий садівник',
+    'The Forest Gardener',
+    'Садівник забув, яку квітку шукав.',
+    'The gardener forgot which flower to look for.',
+  ],
+];
 LEVELS.endless = (n) => {
   const [petals, middle] = shuffled(PETALS);
   return {

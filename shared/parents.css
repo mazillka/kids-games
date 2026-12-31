@@ -83,14 +83,14 @@
   overflow: hidden;
 }
 #rl,
-#ql {
+#qs {
   overflow: auto;
   touch-action: pan-y;
   min-height: 0;
   flex: 0 1 auto;
 }
 #rec > :not(#rl),
-#report > :not(#ql) {
+#report > :not(#qs) {
   flex: none;
 }
 #rl.short div {

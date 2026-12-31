@@ -135,6 +135,25 @@ body {
   text-decoration: none;
   box-shadow: 0 5px 0 #0002;
 }
+.tiles a {
+  position: relative;
+}
+/* вік для дорослих: маленький, щоб не заступав малюнка */
+.tiles em {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  padding: 1px 6px;
+  border-radius: 10px;
+  background: var(--paper);
+  font:
+    700 12px/16px system-ui,
+    sans-serif;
+}
+#qg p {
+  margin: 4px 0;
+  text-align: left;
+}
 .tiles a:active {
   transform: translateY(4px);
   box-shadow: 0 1px 0 #0002;

@@ -222,6 +222,17 @@ const ring = (k, deep = 1) =>
     ...[5, 6, 7, 8, 9].map((k) => ({ pts: ring(k), more: smile })), // повітряні кулі
     ...[8, 10, 12].flatMap((k) => [0.5, 0.75].map((deep) => ({ pts: ring(k, deep), more: deep > 0.5 ? smile : dots }))),
   ]);
+// історії нових рівнів: назва, name, про що, about
+LEVELS.plots = [
+  ['Темне небо', 'The Dark Sky', 'Зірки чекають, хто їх з’єднає.', 'The stars are waiting for someone to join them.'],
+  ['Зоряна мапа', 'The Star Map', 'На зоряній мапі не вистачає малюнка.', 'A picture is missing from the star map.'],
+  ['Сон світлячка', 'The Firefly’s Dream', 'Світлячкові наснився дивний малюнок.', 'The firefly dreamed of a strange picture.'],
+  ['Лист від місяця', 'A Letter from the Moon', 'Місяць намалював щось зірками.', 'The moon has drawn something with stars.'],
+  ['Нічна прогулянка', 'A Night Walk', 'Уночі на небі видно багато цікавого.', 'At night there is a lot to see in the sky.'],
+  ['Зоряна загадка', 'The Star Riddle', 'Зірки загадали нову загадку.', 'The stars have a new riddle.'],
+  ['Тиха ніч', 'A Quiet Night', 'Усі сплять, лише зірки мерехтять.', 'Everybody is asleep, only the stars twinkle.'],
+  ['Зоряний художник', 'The Star Painter', 'Сьогодні ти малюєш на небі.', 'Today you are drawing on the sky.'],
+];
 LEVELS.endless = (n) =>
   ongoing(
     ['Зірки без кінця', 'Endless Stars'],

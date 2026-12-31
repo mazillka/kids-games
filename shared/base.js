@@ -182,7 +182,7 @@ function card(title, text, ok, f, alt, fa, pic) {
 const offer = () => {
   const here = location.pathname.split('/').at(-2),
     left = Object.keys(STAGES).filter((k) => k != here && passed(k) < STAGES[k]);
-  return left.find((k) => !passed(k)) || left[0];
+  return left.find((k) => !passed(k) && suits(k)) || left.find(suits) || left[0];
 };
 // картка «дякую»: далі наступний рівень, а після останнього інша гра з її значком
 /* Складність: 0 рівні-історії гри, 1 і 2 по вісім нових, їх щоразу складає сама гра.
@@ -193,25 +193,73 @@ const GRADES = [
     ['Складно', 'Hard'],
   ],
   EIGHT = 8;
-let tales0 = 0, // скільки в грі рівнів-історій
-  tier = 0; // яку складність вибрали на титулі
-const gradeOf = (i) => (tales0 && i >= tales0 ? 1 + (((i - tales0) / EIGHT) | 0) : 0),
+// історії найскладніших рівнів спільні для всіх ігор: [назва, про що, кінець]
+const CONTEST = [
+    [
+      ['Лісові змагання', 'The Forest Contest'],
+      ['Сова кличе на змагання найуважніших.', 'The owl invites the most careful players to a contest.'],
+      ['Сова плескає крилами!', 'The owl claps her wings!'],
+    ],
+    [
+      ['Загадка сови', 'The Owl’s Riddle'],
+      ['Сова придумала щось дуже хитре.', 'The owl has thought of something very tricky.'],
+      ['Сова дуже здивувалася!', 'The owl is very surprised!'],
+    ],
+    [
+      ['Таємна записка', 'The Secret Note'],
+      ['Вітер приніс записку з таємним завданням.', 'The wind has brought a note with a secret task.'],
+      ['Таємницю розгадано!', 'The secret is out!'],
+    ],
+    [
+      ['Велика вистава', 'The Big Show'],
+      ['Усі друзі прийшли подивитися на твою гру.', 'All the friends have come to watch you play.'],
+      ['Які гучні оплески!', 'What loud applause!'],
+    ],
+    [
+      ['Срібна медаль', 'The Silver Medal'],
+      ['Сьогодні змагання за срібну медаль.', 'Today’s contest is for the silver medal.'],
+      ['Срібна медаль твоя!', 'The silver medal is yours!'],
+    ],
+    [
+      ['День сюрпризів', 'Surprise Day'],
+      ['Сьогодні все не так, як завжди.', 'Nothing is quite as usual today.'],
+      ['Оце так сюрприз!', 'What a surprise!'],
+    ],
+    [
+      ['Золота медаль', 'The Gold Medal'],
+      ['Сьогодні змагання за золоту медаль.', 'Today’s contest is for the gold medal.'],
+      ['Золота медаль твоя!', 'The gold medal is yours!'],
+    ],
+    [
+      ['Головне завдання', 'The Greatest Task'],
+      ['Сова зберегла для тебе найважче завдання.', 'The owl has saved the hardest task for you.'],
+      ['Тепер ти майстер лісу!', 'Now you are the forest master!'],
+    ],
+  ],
+  WELL = [
+    ['Чудово! Усе вийшло!', 'Great! It all worked out!'],
+    ['Друзі дуже вдячні!', 'The friends are very grateful!'],
+    ['Як гарно вийшло!', 'How lovely it turned out!'],
+    ['Ось це допомога!', 'That was a big help!'],
+  ];
+let tales0 = 0, // скільки в грі перших рівнів-історій
+  tier = 0, // яку складність вибрали на титулі
+  graded = [], // рівні гри, де є складності
+  climb = (_t) => {}; // почати рівні складності t
+// у списку спершу історія, далі 16 нових рівнів, а за ними історії, додані згодом (list.more): так номери у збереженнях не зсуваються
+const gradeOf = (i) => (tales0 && i >= tales0 && i < tales0 + EIGHT * 2 ? 1 + (((i - tales0) / EIGHT) | 0) : 0),
   // номер нового рівня у своїй складності: 0–7
   stepIn = (i) => (i - tales0) % EIGHT,
-  range = (t) => (t ? [tales0 + (t - 1) * EIGHT, tales0 + t * EIGHT] : [0, tales0]);
-// old: збережене; task: прохання, спільне для нових рівнів
+  levelsOf = (t) => graded.map((_, i) => i).filter((i) => gradeOf(i) == t),
+  both = (a, b) => a.map((t, i) => `${t} ${b[i]}`.trim());
+// old: збережене; task: прохання, спільне для нових рівнів; list.plots: вісім історій гри [назва, name, про що, about]
 function addGrades(list, old, task) {
+  graded = list;
   tales0 = list.length;
   tier = [1, 2].includes(old?.tab) ? old.tab : 0;
-  for (let i = 0; i < EIGHT * 2; i++)
-    list.push({
-      name: i < EIGHT ? ['Середній рівень', 'Medium level'] : ['Складний рівень', 'Hard level'],
-      ask: task,
-      end:
-        i < EIGHT
-          ? ['Чудово! Усе вийшло!', 'Great! It all worked out!']
-          : ['Було складно, а все вийшло!', 'It was hard, but it all worked out!'],
-    });
+  list.plots.forEach(([a, b, c, d], i) => list.push({ name: [a, b], plot: [c, d], ask: both([c, d], task), end: WELL[i % 4] }));
+  CONTEST.forEach(([name, plot, end]) => list.push({ name, plot, ask: both(plot, task), end }));
+  list.push(...(list.more ?? []));
 }
 // три кнопки з зірками під «Грати»; save.tab пам'ятає вибір, store() його записує, again() малює титул заново
 function gradeRow(save, store, again, full = (_t) => false) {
@@ -243,28 +291,54 @@ function gradeRow(save, store, again, full = (_t) => false) {
 }
 // титул гри, де в кожної складності свої рівні
 function gradePicker(list, save, begin, store, again, extra) {
-  const [from, to] = range(tier),
-    part = list.slice(from, to);
+  const ids = levelsOf(tier),
+    part = ids.map((i) => list[i]);
   if (!tier) Object.assign(part, { draw: list.draw, face: list.face, shelf: list.shelf });
+  climb = (t) => {
+    tier = save.tab = t;
+    store();
+    begin(levelsOf(t).find((i) => !save.done.includes(i)) ?? levelsOf(t)[0]);
+  };
   picker(
     part,
-    save.done.filter((i) => i >= from && i < to).map((i) => i - from),
-    (i) => begin(i + from),
-    (L, i) => extra?.(L, i + from) ?? '',
+    ids.flatMap((i, k) => (save.done.includes(i) ? [k] : [])),
+    (k) => begin(ids[k]),
+    (L, k) => extra?.(L, ids[k]) ?? '',
   );
-  gradeRow(save, store, again, (t) => {
-    const [a, z] = range(t);
-    return save.done.filter((i) => i >= a && i < z).length == z - a;
-  });
+  gradeRow(save, store, again, (t) => levelsOf(t).every((i) => save.done.includes(i)));
 }
 function ending(title, text, count, out, pic) {
-  const last = lv == (tales0 ? range(gradeOf(lv))[1] : count) - 1,
-    other = last && offer();
+  const t = gradeOf(lv),
+    tab = tales0 ? levelsOf(t) : [...Array(count).keys()],
+    next = tab[tab.indexOf(lv) + 1],
+    last = next == null,
+    // історію закінчено без зайвих помилок: кличемо до складніших рівнів, бо малі зірки на титулі легко не помітити
+    up = last && tales0 && t < 2 && save.skill != -1 && levelsOf(t + 1).some((i) => !save.done.includes(i)),
+    other = last && offer(),
+    go = other ? () => location.assign(`../${other}/`) : leave,
+    name = other ? tr(...TITLES[other]) : out;
+  if (up) {
+    card(
+      title,
+      text +
+        [
+          tr(' А тепер рівні з двома зірками!', ' Now the levels with two stars!'),
+          tr(' А тепер рівні з трьома зірками!', ' Now the levels with three stars!'),
+        ][t],
+      '★'.repeat(t + 2),
+      () => climb(t + 1),
+      name,
+      go,
+      pic,
+    );
+    $('ok').setAttribute('aria-label', tr(...GRADES[t + 1]));
+    return;
+  }
   card(
     title,
-    text + (other ? tr(' А тепер спробуй іншу гру! ', ' Now try another game! ') + tr(...TITLES[other]) + '.' : ''),
-    other ? tr(...TITLES[other]) : last ? out : tr('Далі', 'Next'),
-    other ? () => location.assign(`../${other}/`) : last ? leave : () => begin(lv + 1),
+    text + (other ? tr(' А тепер спробуй іншу гру! ', ' Now try another game! ') + name + '.' : ''),
+    last ? name : tr('Далі', 'Next'),
+    last ? go : () => begin(next),
     !last ? tr('На початок', 'Home') : other ? out : tr('Ще раз', 'Play again'),
     last && !other ? () => begin(lv) : leave,
     pic,

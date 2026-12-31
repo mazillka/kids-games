@@ -144,6 +144,42 @@ const ALL = Object.values(SETS).flat(),
   word = (c) => tr(c[0], c[1]),
   big = (s) => s[0].toUpperCase() + s.slice(1);
 LEVELS.task = ['Послухай і знайди картинку!', 'Listen and find the picture!'];
+// історії нових рівнів: назва, name, про що, about
+LEVELS.plots = [
+  ['Нова книжка', 'The New Book', 'З нової книжки випали картинки.', 'Some pictures fell out of a new book.'],
+  [
+    'Гра в дорозі',
+    'A Game on the Road',
+    'Їдемо в гості й граємо в картинки.',
+    'We are going on a visit and playing with pictures.',
+  ],
+  [
+    'Сорока-збирачка',
+    'The Magpie’s Collection',
+    'Сорока назбирала цілу скриньку картинок.',
+    'The magpie has gathered a whole box of pictures.',
+  ],
+  ['Дощовий день', 'A Rainy Day', 'Надворі дощ, а вдома цікава гра.', 'It is raining outside, and there is a fun game at home.'],
+  [
+    'Лісова школа',
+    'The Forest School',
+    'У лісовій школі сьогодні урок із картинками.',
+    'The forest school has a picture lesson today.',
+  ],
+  [
+    'Лист із картинками',
+    'A Letter with Pictures',
+    'Листоноша приніс конверт із картинками.',
+    'The postman has brought an envelope of pictures.',
+  ],
+  [
+    'Виставка',
+    'The Exhibition',
+    'На виставці багато картин, знайди потрібну.',
+    'There are many pictures at the exhibition, so find the right one.',
+  ],
+  ['Уважні очі', 'Sharp Eyes', 'Сьогодні грають найуважніші очі.', 'Today is a game for the sharpest eyes.'],
+];
 LEVELS.endless = () => ({
   bg: '#e6dcfa',
   name: ['Картки без кінця', 'Endless Cards'],

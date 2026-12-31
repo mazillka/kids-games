@@ -155,6 +155,22 @@ let fills = [],
   R = 1,
   pots = [];
 LEVELS.task = ['Розфарбуй так, як на маленькому малюнку!', 'Paint it just like the little picture!'];
+// історії нових рівнів: назва, name, про що, about
+LEVELS.plots = [
+  ['Нова фарба', 'New Paint', 'У майстерню привезли нові фарби.', 'New paints have arrived at the workshop.'],
+  ['Бліда картина', 'The Pale Picture', 'Дощ змив із картини всі кольори.', 'The rain washed all the colours off the picture.'],
+  ['Картина для друга', 'A Picture for a Friend', 'Друг просить таку саму картину.', 'A friend asks for the same picture.'],
+  [
+    'Виставка в лісі',
+    'The Forest Exhibition',
+    'Завтра в лісі відкривається виставка.',
+    'An exhibition opens in the forest tomorrow.',
+  ],
+  ['Учень художника', 'The Artist’s Pupil', 'Художник показує, як треба фарбувати.', 'The artist is showing how to paint.'],
+  ['Хитрий зразок', 'The Tricky Sample', 'Подивися на зразок дуже уважно.', 'Look at the sample very carefully.'],
+  ['Вітальна листівка', 'The Greeting Card', 'Зробимо гарну вітальну листівку.', 'Let’s make a lovely greeting card.'],
+  ['Кольоровий день', 'A Colourful Day', 'Сьогодні все має бути кольоровим.', 'Today everything must be colourful.'],
+];
 // той самий малюнок в інших барвах; на складному кожна частина має свій колір
 LEVELS.endless = (n, high) => {
   const { p, c, more } = any(LEVELS.slice(0, tales0)),

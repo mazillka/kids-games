@@ -157,6 +157,17 @@ let spots = [], // {who, found, pop, shake}
   misses = 0,
   S = 1;
 LEVELS.task = ['Знайди всіх друзів, що сховалися!', 'Find all the friends who are hiding!'];
+// історії нових рівнів: назва, name, про що, about
+LEVELS.plots = [
+  ['Раз, два, три', 'One, Two, Three', 'Раз, два, три, я йду шукати!', 'One, two, three, here I come!'],
+  ['Тихіше миші', 'Quiet as a Mouse', 'Друзі поховалися й не дихають.', 'The friends are hiding and holding their breath.'],
+  ['Чий то хвостик?', 'Whose Tail Is That?', 'Десь промайнув чийсь хвостик.', 'Somebody’s tail has just flashed by.'],
+  ['Гра до обіду', 'A Game before Lunch', 'До обіду ще є час на хованки.', 'There is still time for hide-and-seek before lunch.'],
+  ['Хитрі друзі', 'The Clever Friends', 'Друзі знайшли нові схованки.', 'The friends have found new hiding places.'],
+  ['Хто хихоче?', 'Who Is Giggling?', 'Хтось тихенько хихоче у схованці.', 'Somebody is giggling quietly in a hiding place.'],
+  ['Велика компанія', 'A Big Crowd', 'Сьогодні ховається багато друзів.', 'A lot of friends are hiding today.'],
+  ['Час додому', 'Time to Go Home', 'Уже час додому, треба знайти всіх.', 'It is time to go home, and we must find everyone.'],
+];
 LEVELS.endless = (n) => {
   const { bg, by } = shuffled(LEVELS.slice(0, tales0))[0];
   return {

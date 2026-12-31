@@ -51,6 +51,24 @@ function report() {
       'Difficulty changes by itself. Use − and + to correct it.',
     ) +
     (again.length ? ' ' + tr(`Варто повторити: ${again.join('; ')}.`, `Worth repeating: ${again.join('; ')}.`) : '');
+  // ігри, де вже щось пройдено: скільки на кожній складності й чи не час перейти далі; у грі про кицю такого списку немає
+  $('qg')?.replaceChildren(
+    ...Object.keys(STAGES).flatMap((k) => {
+      const n = byGrade(k),
+        was = json(k),
+        tab = [1, 2].includes(was?.tab) ? was.tab : 0;
+      if (!n?.some(([x]) => x)) return [];
+      const p = document.createElement('p'),
+        b = document.createElement('b'),
+        ready = tab < 2 && was.skill != -1 && !n[tab + 1][0] && n[tab][0] >= (was.skill == 1 ? 4 : n[tab][1]);
+      b.textContent = tr(...TITLES[k]);
+      p.append(b, ' ' + n.map(([x, all], t) => `${'★'.repeat(t + 1)} ${x}/${all}`).join('  '));
+      if (ready) p.append(tr(`. Час спробувати ${'★'.repeat(tab + 2)}.`, `. Time to try ${'★'.repeat(tab + 2)}.`));
+      if (tab && was.skill == -1)
+        p.append(tr(`. Поки що легше буде на ${'★'.repeat(tab)}.`, `. ${'★'.repeat(tab)} would be easier for now.`));
+      return [p];
+    }),
+  );
   $('ql').replaceChildren(
     ...Object.entries(LESSONS).map(([k, L]) => {
       const row = document.createElement('div'),

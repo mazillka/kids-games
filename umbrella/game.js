@@ -196,6 +196,22 @@ const wish = shuffleBag([
   ]),
   trip = shuffleBag(['air', 'boat', 'rain']),
   AWAY = { air: ['leaf', 'cloud'], boat: ['leaf', 'log'], rain: ['leaf', 'drop'] };
+// історії нових рівнів: назва, name, про що, about
+LEVELS.plots = [
+  ['Легкий вітерець', 'A Light Breeze', 'Вітерець кличе в дорогу.', 'A breeze is calling you to travel.'],
+  ['Кошик для друзів', 'A Basket for Friends', 'Зберемо повний кошик для друзів.', 'Let’s fill a basket for our friends.'],
+  ['Подорож до бабусі', 'A Trip to Grandma', 'Бабуся чекає на гостинці.', 'Grandma is waiting for treats.'],
+  ['Після бурі', 'After the Storm', 'Буря минула, і знову можна мандрувати.', 'The storm is over, and we can travel again.'],
+  ['Незнайомий край', 'A New Land', 'Попереду місця, де ми ще не були.', 'There are places ahead where we have never been.'],
+  ['Велика мандрівка', 'The Big Journey', 'Сьогодні мандрівка буде довга.', 'Today’s journey will be long.'],
+  [
+    'Усе для пирога',
+    'Everything for a Pie',
+    'Друзі печуть пиріг і чекають допомоги.',
+    'The friends are baking a pie and need help.',
+  ],
+  ['Назустріч сонцю', 'Towards the Sun', 'Мандруємо назустріч сонцю.', 'We are travelling towards the sun.'],
+];
 LEVELS.endless = (n) => {
   const [want, ...say] = wish(),
     way = want == 'duck' ? 'boat' : trip(); // качечки живуть на воді

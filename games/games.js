@@ -46,8 +46,26 @@ for (const a of document.querySelectorAll('[data-game]')) {
     n = passed(k);
   a.querySelector('b').textContent = tr(...TITLES[k]);
   a.querySelector('span').textContent = tr(...ABOUT[k]);
+  a.querySelector('em').textContent = fromAge(k) + '+';
   a.querySelector('i').textContent = n ? tr(`Пройдено ${n} з ${STAGES[k]}`, `${n} of ${STAGES[k]} done`) : '';
 }
+
+// вік дитини: доречні ігри стають першими у своїй групі, найближчі до віку попереду
+const tiles = [...document.querySelectorAll('[data-game]')].map((a) => ({ a, k: a.dataset.game, home: a.parentElement })),
+  rank = (k) => (years ? (suits(k) ? years - fromAge(k) : 10 + fromAge(k)) : 0);
+const sortTiles = () => {
+  for (const { a, home } of [...tiles].sort((x, y) => rank(x.k) - rank(y.k))) home.append(a);
+  $('ageb').textContent = tr(
+    `Вік дитини: ${years ? years + (years == 5 ? '+' : '') : 'не вказано'}`,
+    `Child’s age: ${years ? years + (years == 5 ? '+' : '') : 'not set'}`,
+  );
+};
+$('ageb').onclick = () => {
+  years = { 0: 3, 3: 4, 4: 5 }[years] ?? 0;
+  keep('veselka-age', years);
+  sortTiles();
+};
+sortTiles();
 
 // зверху: дві останні гри дитини й одна нова на пробу, зі світлою зірочкою
 const recent = []
@@ -59,7 +77,7 @@ const recent = []
       part = (e) => passed(e.dataset.game) / STAGES[e.dataset.game];
     return [...home.children, ...document.querySelectorAll('[data-game]')]
       .filter((e) => STAGES[e.dataset.game] && !recent.includes(e.dataset.game))
-      .sort((a, b) => part(a) - part(b))[0]?.dataset.game;
+      .sort((a, b) => +suits(b.dataset.game) - +suits(a.dataset.game) || part(a) - part(b))[0]?.dataset.game;
   };
 document.addEventListener('click', (e) => {
   const k = e.target.closest('[data-game], #lately a')?.getAttribute('href')?.slice(0, -1);

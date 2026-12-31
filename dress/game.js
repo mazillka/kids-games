@@ -300,6 +300,22 @@ let clothes = [], // {k, on, x, y, hx, hy, s}
   P0 = { x: 0, y: 0, s: 1 }; // де стоїть тваринка
 const lvl = () => LEVELS[lv];
 LEVELS.task = ['Подивися, що надворі, і вдягни друга!', 'Look at the place and dress your friend!'];
+// історії нових рівнів: назва, name, про що, about
+LEVELS.plots = [
+  ['Похід у гості', 'Going on a Visit', 'Друг збирається в гості.', 'A friend is getting ready to go on a visit.'],
+  ['Прогулянка з друзями', 'A Walk with Friends', 'Друзі вже чекають надворі.', 'The friends are already waiting outside.'],
+  ['Фото на згадку', 'A Photo to Remember', 'Сьогодні друга фотографуватимуть.', 'Today somebody will take the friend’s photo.'],
+  [
+    'Порожня валіза',
+    'The Empty Suitcase',
+    'Попереду подорож, а валіза ще порожня.',
+    'A trip is coming, but the suitcase is still empty.',
+  ],
+  ['Дивна погода', 'Strange Weather', 'Погода змінюється, тож дивися уважно.', 'The weather keeps changing, so look carefully.'],
+  ['Магазин одягу', 'The Clothes Shop', 'У магазині так багато одягу!', 'There are so many clothes in the shop!'],
+  ['Лісовий показ мод', 'The Forest Fashion Show', 'У лісі сьогодні показ мод.', 'There is a fashion show in the forest today.'],
+  ['Особливий день', 'A Special Day', 'Сьогодні друг хоче чудово виглядати.', 'Today the friend wants to look wonderful.'],
+];
 LEVELS.endless = (n) => {
   const themes = LEVELS.slice(0, tales0 - 1), // останній рівень без завдання, там одягають будь-що
     { bg, need, tip } = any(themes),

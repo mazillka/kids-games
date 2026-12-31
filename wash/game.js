@@ -155,6 +155,17 @@ let spots = [],
   X = 0,
   Y = 0;
 LEVELS.task = ['Потри пальцем і змий увесь бруд!', 'Rub with your finger and wash off all the dirt!'];
+// історії нових рівнів: назва, name, про що, about
+LEVELS.plots = [
+  ['Калюжі', 'Puddles', 'Хтось стрибав по калюжах!', 'Somebody has been jumping in puddles!'],
+  ['Футбол у болоті', 'Muddy Football', 'Футбол був веселий, але дуже брудний.', 'The football was fun, but very muddy.'],
+  ['Смачний торт', 'The Tasty Cake', 'Торт був смачний, а друг замурзаний.', 'The cake was tasty, but the friend is messy.'],
+  ['Город', 'The Garden', 'Друг садив моркву й забруднився.', 'A friend was planting carrots and got dirty.'],
+  ['Стара труба', 'The Old Chimney', 'Друг чистив трубу й забруднився.', 'A friend swept the chimney and got dirty.'],
+  ['Перед фото', 'Before the Photo', 'Зараз буде фото, а друг замурзаний.', 'It is photo time, but the friend is muddy.'],
+  ['Лісова стежка', 'The Forest Path', 'Після дощу стежка стала слизькою.', 'After the rain the path was slippery.'],
+  ['Найчистіший у лісі', 'The Cleanest in the Forest', 'Друг хоче сяяти чистотою.', 'The friend wants to be sparkling clean.'],
+];
 LEVELS.endless = () => ({
   ...{ who: any(LEVELS.slice(0, tales0)).who, dirt: any(Object.keys(DIRT)) },
   name: ['Лазня без кінця', 'The Endless Bath'],

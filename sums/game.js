@@ -93,6 +93,17 @@ LEVELS.craft = (n, high) => ({
   by: high ? 5 : 3,
   who: any(LEVELS.slice(0, tales0)).who,
 });
+// історії нових рівнів: назва, name, про що, about
+LEVELS.plots = [
+  ['Урожай', 'The Harvest', 'Яблука достигли, час їх збирати.', 'The apples are ripe, it is time to pick them.'],
+  ['Кошик на базар', 'A Basket for the Market', 'Яблука поїдуть на базар.', 'The apples are going to the market.'],
+  ['Гості в саду', 'Guests in the Garden', 'У сад прийшли гості.', 'Guests have come to the garden.'],
+  ['Яблучний пиріг', 'The Apple Pie', 'Скільки яблук треба на пиріг?', 'How many apples does a pie need?'],
+  ['Яблучний дощ', 'Apple Rain', 'Вітер потрусив яблуню.', 'The wind has shaken the apple tree.'],
+  ['Частування', 'A Treat for All', 'У саду частують усіх друзів.', 'There is a treat for all the friends in the garden.'],
+  ['Комора на зиму', 'The Winter Store', 'Готуємо запаси на зиму.', 'We are getting stores ready for winter.'],
+  ['Лічильник яблук', 'The Apple Counter', 'Без тебе яблук не порахувати.', 'Nobody can count the apples without you.'],
+];
 LEVELS.endless = (n) => {
   if (n) setStep('sum', stepOf('sum') + (!slips ? 1 : slips > 3 ? -1 : 0));
   const o = stepOf('sum');

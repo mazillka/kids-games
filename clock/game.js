@@ -94,6 +94,22 @@ const LEVELS = [
   },
 ];
 LEVELS.task = ['Булька має для тебе чотири запитання!', 'Bubbles has four questions for you!'];
+// історії нових рівнів: назва, name, про що, about
+LEVELS.plots = [
+  ['Новий день', 'A New Day', 'Булька прокинулася й хоче все знати.', 'Bubbles has woken up and wants to know everything.'],
+  ['Загублений годинник', 'The Lost Clock', 'Годинник загубився, а день минає.', 'The clock is lost, and the day is passing.'],
+  ['День навпаки', 'The Upside-Down Day', 'Булька все на світі переплутала.', 'Bubbles has mixed everything up.'],
+  ['Розклад на стіні', 'The Plan on the Wall', 'Булька складає розклад на день.', 'Bubbles is making a plan for the day.'],
+  [
+    'Сонний Булька',
+    'Sleepy Bubbles',
+    'Булька щойно позіхнула. Котра це пора?',
+    'Bubbles has just yawned. What time of day is it?',
+  ],
+  ['Багато справ', 'A Busy Day', 'У Бульки сьогодні багато справ.', 'Bubbles has a lot to do today.'],
+  ['Тінь від сонця', 'The Sun’s Shadow', 'Сонце йде небом, і тінь росте.', 'The sun moves across the sky, and the shadow grows.'],
+  ['Знавець часу', 'The Time Expert', 'Булька вже майже все запам’ятала.', 'Bubbles remembers nearly everything now.'],
+];
 LEVELS.endless = (n) => ({
   k: n < 2 ? ['when', 'next'] : ['when', 'next', 'find', 'set'],
   of: [0, 1, 2, 3],

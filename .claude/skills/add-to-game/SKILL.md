@@ -44,7 +44,7 @@ Add a check to `tests/test.html`, then use the `check-game` skill. Publish with 
 
 ## Other games
 
-- **Zoryk** (`zoryk/game.js`): a level is one entry in `LEVELS`. The save `zoryk` stores level numbers, and the generated levels of the two harder difficulties stand right after the story. So a new story level needs those numbers moved in old saves first (`addGrades` in `shared/base.js`). The same holds for every small game with `LEVELS.endless`.
+- **Zoryk** (`zoryk/game.js`): a level is one entry in `LEVELS`. Put a new one into `LEVELS.more = [...]` before `addGrades` (in small games: before `levels(...)`), never into the first list: saves store level numbers, and the harder levels stand right after the first story. Raise the number in `STAGES` and add the count to `LATER`, both in `shared/common.js`.
 - **Garage** (`garage/cars.js`): a car is one entry in `CARS`, also at the end. A new kind of part needs a drawing in `PART` and a name in `PARTS`.
 - **Letters, numbers, colours** for all games: `shared/learn.js`. Lessons of the two new games: `shared/lesson.js`.
 - **A whole new game**: its own folder with `index.html`, `game.js`, `icon.svg`, using `shared/base.css` and `shared/base.js`. Then a card in `index.html`, a line in `games/games.js`, and the page in `sw.js`. If the number of levels or cars changes, change it in `STAGES` in `shared/common.js` too. Changed sentences need a new recording in `voice/`; the tests name them.

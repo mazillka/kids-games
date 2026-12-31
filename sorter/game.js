@@ -84,6 +84,22 @@ const HUED = {
   },
   some = (list, n) => shuffled(list).slice(0, n);
 LEVELS.task = ['Поклади кожну річ на її місце!', 'Put everything in its place!'];
+// історії нових рівнів: назва, name, про що, about
+LEVELS.plots = [
+  [
+    'Розсипана коробка',
+    'The Spilled Box',
+    'Коробка перекинулася, і все розсипалося.',
+    'The box tipped over, and everything spilled out.',
+  ],
+  ['Нова дошка', 'The New Board', 'Майстер зробив нову дошку.', 'The craftsman has made a new board.'],
+  ['Кожному своє', 'To Each Its Own', 'Кожна річ любить своє місце.', 'Every thing loves its own place.'],
+  ['Склад іграшок', 'The Toy Store', 'На складі треба навести лад.', 'The toy store needs some order.'],
+  ['Помічник майстра', 'The Craftsman’s Helper', 'Майстрові потрібен уважний помічник.', 'The craftsman needs a careful helper.'],
+  ['Хитра дошка', 'The Tricky Board', 'Ця дошка трохи хитріша.', 'This board is a bit trickier.'],
+  ['Усе на місці', 'All in Place', 'Коли все на місці, легко знайти потрібне.', 'When all is in place, things are easy to find.'],
+  ['Велика доставка', 'The Big Delivery', 'Привезли цілу гору речей.', 'A whole mountain of things has arrived.'],
+];
 LEVELS.endless = (n) => ({
   ...(n % 3 == 1
     ? { kind: 'hue', what: some(Object.keys(HUED), n > 4 ? 3 : 2).map((k) => `${k}: ${some(HUED[k], n > 4 ? 2 : 3).join(', ')}`) }

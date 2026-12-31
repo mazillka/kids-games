@@ -212,6 +212,22 @@ let need = 0,
   seenWarm = false,
   S = 1;
 LEVELS.task = ['Подивися на хмаринку й допоможи пташеняті!', 'Look at the cloud and help the chick!'];
+// історії нових рівнів: назва, name, про що, about
+LEVELS.plots = [
+  ['Доброго ранку!', 'Good Morning!', 'Пташеня прокинулося й пищить.', 'The chick has woken up and is cheeping.'],
+  ['Пташеня вередує', 'The Fussy Chick', 'Пташеня чогось хоче, але чого?', 'The chick wants something, but what?'],
+  [
+    'День із нянею',
+    'A Day with the Nanny',
+    'Мама полетіла по справах, а няня лишилася.',
+    'Mum has flown off on business, and the nanny is here.',
+  ],
+  ['Гості в гнізді', 'Guests in the Nest', 'До пташеняти прийшли гості.', 'Guests have come to see the chick.'],
+  ['Новий друг у гнізді', 'A New Friend in the Nest', 'Пташеня ще всього вчиться.', 'The chick is still learning everything.'],
+  ['Обідня пора', 'Around Midday', 'Настав обід, а в пташеняти багато бажань.', 'It is midday, and the chick has many wishes.'],
+  ['Маленькі клопоти', 'Little Worries', 'У маленьких теж бувають клопоти.', 'Little ones have worries too.'],
+  ['Найкраща няня', 'The Best Nanny', 'Пташеня вже знає: няня допоможе.', 'The chick already knows that the nanny will help.'],
+];
 LEVELS.endless = (n) => ({
   needs: Array.from({ length: Math.min(8, 3 + (n >> 1)) }, worry()),
   age: (Math.random() * 6) | 0,

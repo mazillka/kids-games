@@ -84,6 +84,22 @@ const melody = (len, leap) => {
     b = walk(4);
   return [...a, ...b, ...a, 1, 0].join(' ');
 };
+// історії нових рівнів: назва, name, про що, about
+LEVELS.plots = [
+  ['Новий інструмент', 'A New Instrument', 'На сцену викотили піаніно.', 'A piano has been rolled onto the stage.'],
+  ['Тиха мелодія', 'A Quiet Tune', 'Ця мелодія тиха, як сніг.', 'This tune is as quiet as snow.'],
+  ['Пісня пташки', 'The Bird’s Song', 'Пташка наспівала нову мелодію.', 'A bird has sung a new tune.'],
+  ['Танок краплинок', 'The Dance of the Drops', 'Краплинки танцюють по клавішах.', 'Little drops are dancing on the keys.'],
+  ['Музичний лист', 'A Musical Letter', 'У конверті лежали самі ноти.', 'There were only notes in the envelope.'],
+  ['Веселий марш', 'The Merry March', 'Під цю музику хочеться крокувати.', 'This music makes you want to march.'],
+  [
+    'Подарунок для слухачів',
+    'A Gift for the Listeners',
+    'У залі вже тихо, усі слухають.',
+    'The hall is quiet, and everyone is listening.',
+  ],
+  ['Пісня наостанок', 'One Last Song', 'Слухачі просять іще одну пісню.', 'The listeners ask for one more song.'],
+];
 LEVELS.endless = (n) => ({
   who: any(LEVELS.slice(0, tales0)).who,
   song: melody(Math.min(8, 3 + (n >> 1)), n > 4),

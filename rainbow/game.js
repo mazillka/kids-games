@@ -128,6 +128,27 @@ const LEVELS = [
 const pal = shuffleBag(['fox', 'bear', 'hare', 'pig', 'mouse', 'sheep', 'elephant', 'lion', 'raccoon']),
   land0 = shuffleBag(['meadow', 'forest', 'beach', 'snow', 'night']);
 let saved = 'fox'; // врятований друг далі рятує сам
+// історії нових рівнів: назва, name, про що, about
+LEVELS.plots = [
+  [
+    'Сіра галявина',
+    'The Grey Meadow',
+    'Хмаринки сховали всі кольори галявини.',
+    'The clouds have hidden all the colours of the meadow.',
+  ],
+  ['Сумний ранок', 'A Sad Morning', 'Хмаринки прокинулися без настрою.', 'The clouds woke up in a bad mood.'],
+  ['Дорога на пікнік', 'On the Way to a Picnic', 'Хмаринки зібралися над пікніком.', 'The clouds have gathered over the picnic.'],
+  ['Буркотливий вітер', 'The Grumpy Wind', 'Вітер пригнав буркотливі хмаринки.', 'The wind has brought some grumpy clouds.'],
+  ['День народження', 'The Birthday', 'На свято прилетіли сумні хмаринки.', 'Sad clouds have come to the party.'],
+  ['Загублена усмішка', 'The Lost Smile', 'Хмаринки загубили свої усмішки.', 'The clouds have lost their smiles.'],
+  [
+    'Перед грозою',
+    'Before the Storm',
+    'Хмаринки бояться грому й сердяться.',
+    'The clouds are afraid of thunder, so they are cross.',
+  ],
+  ['Веселкове свято', 'The Rainbow Party', 'Для великого свята потрібна веселка.', 'The big party needs a rainbow.'],
+];
 LEVELS.endless = (n) => {
   const hero = saved;
   do saved = pal();

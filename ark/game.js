@@ -89,6 +89,17 @@ let deck = [], // {k, x, y, up, home: вже на ковчезі, fly, flip}
 const lvl = () => LEVELS[lv];
 const crowd = LEVELS.map((L) => L.pets.split(' ')).flat();
 LEVELS.task = ['Відкривай картки по дві й знайди всі пари!', 'Turn over two cards at a time and find all the pairs!'];
+// історії нових рівнів: назва, name, про що, about
+LEVELS.plots = [
+  ['Хмари на обрії', 'Clouds on the Horizon', 'На небі збираються хмари.', 'Clouds are gathering in the sky.'],
+  ['Довга черга', 'A Long Queue', 'До корабля стала довга черга.', 'A long queue has formed at the ship.'],
+  ['Загублена пара', 'The Lost Pair', 'Тварини загубилися в натовпі.', 'The animals got lost in the crowd.'],
+  ['Гучна компанія', 'A Loud Company', 'Усі гукають, гарчать і цвірінькають.', 'Everybody is calling, growling and chirping.'],
+  ['Перші краплі', 'The First Drops', 'Упали перші краплі дощу.', 'The first drops of rain have fallen.'],
+  ['Місце для всіх', 'Room for Everyone', 'На кораблі вистачить місця всім.', 'There is room for everyone on the ship.'],
+  ['Хто ще лишився?', 'Who Is Still Here?', 'На березі ще хтось чекає.', 'Somebody is still waiting on the shore.'],
+  ['Час відпливати', 'Time to Sail', 'Корабель ось-ось відпливе.', 'The ship is about to sail.'],
+];
 LEVELS.endless = (n) => ({
   pets: shuffled([...new Set(crowd)])
     .slice(0, Math.min(10, 3 + n))

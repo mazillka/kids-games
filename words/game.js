@@ -72,6 +72,17 @@ const ALL = Object.values(SETS).flat(),
   PAINT = ['#ffb35c', '#8fd0ff', '#a5dd8a', '#ffa3bf', '#c9a8f0', '#ffe07a'];
 // щоразу слова трохи довші; лишаємо ті, що складаються з літер, які є в абетці
 LEVELS.task = ['Склади слова з літер!', 'Build the words from letters!'];
+// історії нових рівнів: назва, name, про що, about
+LEVELS.plots = [
+  ['Літери втекли', 'The Runaway Letters', 'Літери втекли зі сторінки погуляти.', 'The letters ran off the page for a walk.'],
+  ['Порожній напис', 'The Empty Sign', 'Під картинкою зник напис.', 'The word under the picture has disappeared.'],
+  ['Абетковий суп', 'Alphabet Soup', 'У супі плавають літери.', 'Letters are swimming in the soup.'],
+  ['Лист без слів', 'A Letter without Words', 'Тут лишилися самі картинки без слів.', 'Only pictures are left here, without words.'],
+  ['Вивіска', 'The Shop Sign', 'Вітер зірвав літери з вивіски.', 'The wind tore the letters off the sign.'],
+  ['Літери сплять', 'The Sleepy Letters', 'Літери заснули, розбуди їх!', 'The letters fell asleep, so wake them up!'],
+  ['Книжка з картинками', 'The Picture Book', 'Допиши слова в новій книжці.', 'Finish the words in the new book.'],
+  ['Знавець слів', 'The Word Expert', 'Довгі слова вже не страшні.', 'Long words are not scary any more.'],
+];
 LEVELS.endless = (n) => ({
   what: shuffled(
     ALL.map((c) => c[1]).filter(
