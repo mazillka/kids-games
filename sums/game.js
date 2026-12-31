@@ -86,6 +86,13 @@ const LEVELS = [
 ];
 // ящик потроху більшає, поки в ньому не стане місця на десять яблук
 // сходинка своя в кожної дитини й лишається до наступного разу; дорослі бачать її в «Успіхах дитини»
+LEVELS.task = ['Скільки яблук? Порахуй і вибери цифру!', 'How many apples? Count and choose the number!'];
+LEVELS.craft = (n, high) => ({
+  op: '±',
+  max: high ? 10 : Math.min(8, 4 + n),
+  by: high ? 5 : 3,
+  who: any(LEVELS.slice(0, tales0)).who,
+});
 LEVELS.endless = (n) => {
   if (n) setStep('sum', stepOf('sum') + (!slips ? 1 : slips > 3 ? -1 : 0));
   const o = stepOf('sum');
@@ -93,7 +100,7 @@ LEVELS.endless = (n) => {
     op: '±',
     max: SIZES.sum[o],
     by: Math.min(5, 2 + o),
-    who: shuffled(LEVELS)[0].who,
+    who: any(LEVELS.slice(0, tales0)).who,
     name: ['Яблука без кінця', 'Endless Apples'],
     ask: ['Додавай і забирай яблука, скільки хочеш!', 'Add and take apples as long as you like!'],
   };

@@ -143,6 +143,7 @@ LEVELS.draw = (i) => {
 const ALL = Object.values(SETS).flat(),
   word = (c) => tr(c[0], c[1]),
   big = (s) => s[0].toUpperCase() + s.slice(1);
+LEVELS.task = ['Послухай і знайди картинку!', 'Listen and find the picture!'];
 LEVELS.endless = () => ({
   bg: '#e6dcfa',
   name: ['Картки без кінця', 'Endless Cards'],
@@ -183,7 +184,7 @@ function start(i) {
 function deal() {
   gone = [];
   misses = hit = 0;
-  four = shuffled([deck[n], ...shuffled(pool().filter((c) => c != deck[n])).slice(0, amount(4) - 1 + (save.skill > 0))]);
+  four = shuffled([deck[n], ...shuffled(pool().filter((c) => c != deck[n])).slice(0, amount(4) - 1 + (able() > 0))]);
   place();
 }
 function place() {

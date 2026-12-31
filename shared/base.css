@@ -316,6 +316,38 @@ h1 {
 #play {
   font-size: 27px;
 }
+/* складність: одна, дві або три зірки */
+#grade {
+  display: flex;
+  gap: 8px;
+}
+#grade button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1px;
+  min-width: 66px;
+  height: 46px;
+  padding: 0 8px;
+  border-radius: 23px;
+  opacity: 0.78;
+}
+#grade [aria-pressed='true'] {
+  opacity: 1;
+  box-shadow: 0 0 0 4px #b8430f;
+}
+#grade i {
+  width: 19px;
+  height: 19px;
+  background: #8d87a5;
+  clip-path: polygon(50% 0, 63% 34%, 100% 37%, 71% 60%, 81% 96%, 50% 76%, 19% 96%, 29% 60%, 0 37%, 37% 34%);
+}
+#grade [aria-pressed='true'] i {
+  background: #e08a00;
+}
+#grade .full {
+  background: #dff3d2;
+}
 /* закриті рівні лише цяточки, а наступний обведено */
 #title:not(.shelf) #pick:not(.pics, .faces, .strip, .many) {
   display: flex;

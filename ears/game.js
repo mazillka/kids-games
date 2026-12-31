@@ -75,6 +75,7 @@ const LEVELS = [
     end: ['Наприкінці всі слухали тишу. Вона теж гарна.', 'At the end everyone listened to the silence. It is lovely too.'],
   },
 ];
+LEVELS.task = ['Слухай уважно й відповідай!', 'Listen carefully and answer!'];
 LEVELS.endless = (n) => ({
   k: shuffled(['who', 'loud', 'first', 'high']),
   n: Math.min(4, 2 + (n >> 1)),

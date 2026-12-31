@@ -15,7 +15,8 @@ Free browser games for young children (about 3 to 8), played mostly on phones. L
 
 - **Several children share a phone.** `read`, `keep` and `json` add the child’s number to the key (`1/ark`); the first child keeps the old keys, settings for grown-ups are shared. Never use `localStorage` directly in the new games.
 - **Calm mode** (`quiet` in `shared/common.js`) must stay calm: no confetti, no swinging, no sound for mistakes. For a mistake always call `nope()`, never a tone of your own. `remind` off means no hints while the child thinks. Both are saved for each child.
-- **Difficulty follows the child** in games on `shared/levels.js`: count every mistake with `slips++` and take the number of choices from `amount(n)`. What the child mixes up goes through `learnt(kind, sign, ±1, taken)` in `shared/learn.js`; grown-ups see it in the child’s progress.
+- **Three difficulties** (`GRADES`, `tier` in `shared/base.js`): one star is the story levels, two and three stars are eight generated levels each, always open. They stand after the story in `LEVELS`, so `tales0` is the number of story levels and `gradeOf(i)` tells the difficulty; use `LEVELS.slice(0, tales0)` where only the story is meant. **Never add a story level to a game that has them:** the saved numbers of the generated ones would move.
+- **Difficulty follows the child** in games on `shared/levels.js`: count every mistake with `slips++` and take the number of choices from `amount(n)`, or the step from `able()` (−1, 0, 1), never from `save.skill`. What the child mixes up goes through `learnt(kind, sign, ±1, taken)` in `shared/learn.js`; grown-ups see it in the child’s progress.
 
 ## Where things are
 
@@ -37,7 +38,7 @@ Free browser games for young children (about 3 to 8), played mostly on phones. L
 | `shared/people.js` | people, the ark and the dove for `ark/`, `bible/` and `deeds/` |
 | `shared/scenes.js` | landscapes for the books, people and things of the Bible stories; `bible/` and `deeds/` share the same eight stories in the same order. God is never drawn, only light |
 | `shared/pets.js` | animals shared by several games: `beast('fox', joy, bow)` |
-| `shared/rails.js` | the engine with Choo the bear, a wagon and the bell for `train/` and `rails/` |
+| `shared/rails.js` | the engine with Chuff the bear, a wagon and the bell for `train/` and `rails/` |
 | `shared/lesson.js` | questions of the learning modes |
 | `shared/parents.js`, `parents.css` | progress, play time, reading aloud, recording |
 | `album/` | sticker album: one sticker per finished level, counted from the saves by `STAGES` in `shared/common.js` |
@@ -66,6 +67,7 @@ There is no build step for local work: `python -m http.server 8123`.
 - On the title count heights from `TH`, not `H`: it keeps the picture above the big button.
 - `LEVELS.shelf = true` turns the title into a shelf of big covers with names; then `LEVELS.draw(i)` fills a 360×300 field.
 - Speech and recordings go through the one player `playerOf()`: iPhone lets only the player started by a touch speak. No `new Audio()` in games.
+- A game with `LEVELS.endless` also gets the two harder tabs: `compose(i)` builds a level from `LEVELS.craft` or `LEVELS.endless(n, hard)`, and `LEVELS.task` is the sentence on its window. Add 16 to the game in `STAGES`.
 - `LEVELS.endless(n)` gives a game on `shared/levels.js` its endless mode; it must return a level like the others. `ongoing(name, intro, say, level)` builds one and has the task spoken every time; `shuffleBag(list)` picks without repeats.
 - Sizes on the canvas come from the screen (`C`, `Z`); fixed ones are multiplied by `U`, so "Desktop site" mode stays readable.
 

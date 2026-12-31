@@ -329,6 +329,7 @@ async function digger() {
   let t = await openMole(); check('zoryk: a new player sees only Play', t.$('pick').hidden && t.$('play').textContent == 'Грати');
   const lost = [];
   for (let i = 0; i < t.M.LEVELS.length; i++) {
+    if (i > 7) { t.M.begin(i); t.$('card').close(); }
     const L = t.M.LEVELS[i]; if (L.map.length != 11 || L.map.some(r => r.length != 9) || (L.things || []).length != L.map.join('').split('o').length - 1) lost.push(['map', i]);
     t.M.begin(i); t.$('ok').click(); // follow the hand, as a child would
     for (let n = 0; n < 14 && t.M.s.mode == 'dig'; n++) { const [a, b] = t.M.hint(); for (const p of [a, b]) { if (t.M.s.mode == 'dig') { t.M.go(p.r, p.x); t.run(400, () => !t.M.s.aim && t.M.s.me.t >= 1); } } t.run(30); }
@@ -337,9 +338,9 @@ async function digger() {
     t.$('card').close();
   }
   check('zoryk: maps are complete and every level says thank you', !lost.length, lost);
-  t = await openMole({}, true); check('zoryk: progress stays', t.picks() == 8 && t.M.save.done.length == 8, t.M.save);
-  const reach = []; for (let i = 0; i < 8; i++) { t.M.begin(i); t.$('ok').click(); const q = t.M.s.gem; t.M.go(q.r, q.x); t.run(400, () => !t.M.s.aim && t.M.s.me.t >= 1); if (!q.got) reach.push(i + 1); t.$('card').close?.(); }
-  check('zoryk: every treasure can be reached', !reach.length && t.M.save.gems.length == 8, reach);
+  t = await openMole({}, true); check('zoryk: progress stays', t.picks() == 8 && t.M.save.done.length == 24, t.M.save);
+  const reach = []; for (let i = 0; i < t.M.LEVELS.length; i++) { t.M.begin(i); t.$('ok').click(); const q = t.M.s.gem; t.M.go(q.r, q.x); t.run(400, () => !t.M.s.aim && t.M.s.me.t >= 1); if (!q.got) reach.push(i + 1); t.$('card').close?.(); }
+  check('zoryk: every treasure can be reached', !reach.length && t.M.save.gems.length == 24, reach);
   t = await openMole({ zoryk: '{"done":[0]}' }); check('zoryk: one level opens the next', t.picks() == 2 && t.$('play').textContent == 'Далі');
   for (const bad of ['{oops', 'null', '{"done":"x","gems":[99,-1,"a"]}']) { t = await openMole({ zoryk: bad }); check('zoryk: damaged save is ignored: ' + bad, t.M.save.done.length + t.M.save.gems.length == 0); }
   t.M.begin(1); t.$('ok').click(); t.run(60); const wet = () => t.M.s.cell.flat().filter(c => c == 'W').length; check('zoryk: water waits behind soil', wet() == 4, wet());
@@ -368,7 +369,7 @@ async function small(half) {
     const drag = (p, x, y) => { const px = p.x, py = p.y; at('pointerdown', px, py); at('pointermove', (px + x) / 2, (py + y) / 2); at('pointermove', x, y); at('pointerup', x, y); };
     return { w, $, M, run, at, tap, space, drag, won: () => M.s.mode == 'joy' };
   };
-  const answer = t => { for (let i = 0; i < 40 && !t.won(); i++) { const s = t.M.s; if (!s.busy && s.good >= 0) t.tap(s.spots[s.good].x, s.spots[s.good].y); t.run(4, t.won); } };
+  const answer = t => { for (let i = 0; i < 80 && !t.won(); i++) { const s = t.M.s; if (!s.busy && s.good >= 0) t.tap(s.spots[s.good].x, s.spots[s.good].y); t.run(4, t.won); } };
   const PLAY = {
     fire(t) { for (const f of t.M.s.fires) { t.at('pointerdown', f.x, f.y); t.run(80, () => t.M.s.left < 1 || t.w.eval(`fires.find(o => o.hp > 0 && Math.abs(spot(o).x - ${f.x}) < 1 && Math.abs(spot(o).y - ${f.y}) < 1)`) == null); t.at('pointerup', f.x, f.y); } },
     train(t) { for (const o of [...t.M.s.items]) t.drag(o, t.M.s.cars[o.k].x, t.M.s.cars[o.k].y); t.tap(t.M.s.horn.x, t.M.s.horn.y); t.run(400, t.won); },
@@ -383,11 +384,11 @@ async function small(half) {
     cards(t) { for (let i = 0; i < 90 && !t.won(); i++) { const s = t.M.s; if (!s.busy) t.tap(s.spots[s.good].x, s.spots[s.good].y); t.run(s.busy ? 5 : 1, t.won); } },
     nanny: answer, flower: answer, garland: answer,
     rocket(t) { for (let i = 0; i < 30 && !t.won(); i++) { const s = t.M.s, k = s.full ? s.spots.length - 1 : s.load[0] < s.want[0] ? 0 : 1; t.tap(s.spots[k].x, s.spots[k].y); t.run(s.full ? 60 : 10, t.won); } },
-    wash(t) { for (let k = 0; k < 3; k++) for (const p of t.M.s.spots) { const s = t.M.s, x = s.X + p.x * s.S, y = s.Y + p.y * s.S; t.at('pointerdown', x, y); t.run(12); t.at('pointerup', x, y); } },
+    wash(t) { for (let k = 0; k < 3; k++) for (const p of t.M.s.spots) { const s = t.M.s, x = s.X + p.x * s.S, y = s.Y + p.y * s.S; t.at('pointerdown', x, y); t.run(24, t.won); t.at('pointerup', x, y); if (t.won()) return; } },
     choir(t) { for (let k = 0; k < 60 && !t.won(); k++) { t.run(300, () => t.M.s.phase == 'sing'); const s = t.M.s, f = s.frogs[s.song[s.pos]]; t.tap(f.x, f.y - 45 * s.S); } },
     stars(t) { const s = t.M.s; let p = s.spot(0); t.at('pointerdown', p.x, p.y); for (let i = 1; i < s.total; i++) { p = s.spot(i); t.at('pointermove', p.x, p.y); } t.at('pointerup', p.x, p.y); },
     umbrella(t) { t.at('pointerdown', 180, 600); t.run(3000, () => { const o = t.M.s.items.find(o => o.k == t.M.s.want); if (o) t.at('pointermove', o.x, 600); return t.won(); }); t.at('pointerup', 180, 600); },
-    paint(t) { for (let y = -140; y < 146; y += 9) for (let x = -146; x < 150; x += 9) { const s = t.M.s; if (s.fills.every(f => f != null)) break; const n = s.fills.filter(f => f != null).length % 8; if (s.color != n) t.tap(s.pots[n].x, s.pots[n].y); t.tap(s.X + x * s.S, s.Y + y * s.S); } t.run(60, t.won); },
+    paint(t) { const copy = t.M.s.copy; if (copy) { for (const n of new Set(copy)) { t.tap(t.M.s.pots[n].x, t.M.s.pots[n].y); for (let y = -140; y < 146; y += 9) for (let x = -146; x < 150 && !copy.every((c, j) => c != n || t.M.s.fills[j] == n); x += 9) t.tap(t.M.s.X + x * t.M.s.S, t.M.s.Y + y * t.M.s.S); } t.run(60, t.won); return; } for (let y = -140; y < 146; y += 9) for (let x = -146; x < 150; x += 9) { const s = t.M.s; if (s.fills.every(f => f != null)) break; const n = s.fills.filter(f => f != null).length % 8; if (s.color != n) t.tap(s.pots[n].x, s.pots[n].y); t.tap(s.X + x * s.S, s.Y + y * s.S); } t.run(60, t.won); },
     ark(t) { for (let k = 0; k < 40 && !t.won(); k++) { const s = t.M.s; if (s.busy) { t.run(3); continue; } const open = s.deck.find(d => d.up && !d.home), a = s.deck.find(d => !d.home), b = s.deck.find(d => d != a && d.k == a.k && !d.home); if (k == 0) { const x = s.deck.find(d => d.k != a.k); t.tap(a.x, a.y); t.tap(x.x, x.y); if (t.M.s.left != s.left || !t.M.s.busy) return; t.run(40, () => !t.M.s.busy); continue; } t.tap(a.x, a.y); t.tap(b.x, b.y); } },
     bible(t) { PLAY.tales(t); },
     deeds(t) { for (let k = 0; k < 40 && !t.won(); k++) { t.run(60, () => !t.M.s.busy || t.won()); if (t.won()) break; t.run(1); const s = t.M.s, z = s.s, X = p => [p.x * z, p.y * z];
@@ -406,11 +407,11 @@ async function small(half) {
     order(t) { for (let k = 0; k < 6 && !t.won(); k++) { const s = t.M.s, p = s.tiles[s.cards.indexOf(s.put)]; if (p) t.tap(p.x, p.y); t.run(12, t.won); } },
   };
   for (const [turn, game] of Object.keys(PLAY).entries()) { if (turn % 2 != half) continue;
-    let t = await page(game); const n = t.M.LEVELS.length; t.M.draw(); check(game + ': a new player sees only Play', (t.M.LEVELS.draw ? t.$('pick').children.length == n && !t.$('pick').querySelector(':disabled') : t.$('pick').hidden) && t.$('play').textContent == 'Грати' && /[а-яі]/.test(t.w.document.title));
+    let t = await page(game); const n = t.M.LEVELS.length, first = t.w.eval('tales0') || n, last = i => i == n - 1 || i >= first - 1 && (i + 1 - first) % 8 == 0; t.M.draw(); check(game + ': a new player sees only Play', (t.M.LEVELS.draw ? t.$('pick').children.length == first && !t.$('pick').querySelector(':disabled') : t.$('pick').hidden) && t.$('play').textContent == 'Грати' && /[а-яі]/.test(t.w.document.title));
     const stuck = []; t.$('play').click();
-    for (let i = 0; i < n; i++) { const card = t.$('card').open; t.$('ok').click(); PLAY[game](t); const joy = t.won(); t.run(80); if (!card || !joy || !t.$('card').open) { stuck.push([i, card, joy, t.M.s.mode]); break; } t.$(i == n - 1 && t.$('ok').querySelector('img') ? 'alt' : 'ok').click(); if (i == n - 1) await wait(120); }
+    for (let i = 0; i < n; i++) { const card = t.$('card').open; t.$('ok').click(); PLAY[game](t); const joy = t.won(); t.run(80); if (!card || !joy || !t.$('card').open) { stuck.push([i, card, joy, t.M.s.mode]); break; } t.$(last(i) && t.$('ok').querySelector('img') ? 'alt' : 'ok').click(); if (last(i)) { await wait(120); if (i < n - 1) { t.$('grade').children[1 + (i + 1 - first) / 8].click(); t.$('play').click(); } } }
     check(`${game}: all ${n} levels are played by finger`, !stuck.length && t.M.s.mode == 'title', stuck);
-    t = await page(game, {}, true); check(game + ': progress stays', t.M.save.done.length == n && t.$('pick').children.length == n && t.$('play').textContent == 'Грати ще', t.M.save);
+    t = await page(game, {}, true); check(game + ': progress stays', t.M.save.done.length == n && t.$('pick').children.length == (first < n ? 8 : n) && t.$('play').textContent == 'Грати ще', t.M.save);
     t.M.begin(1); t.$('ok').click(); for (let i = 0; i < 400 && !t.won(); i++) { t.space(); t.run(12, t.won); } check(game + ': can be played with Space', t.won());
     t = await page(game, { [game]: '{"done":[0,77,"x",null]}' }); check(game + ': damaged save is cleaned', t.M.save.done.join() == '0');
     t = await page(game); check(game + ': the album knows how many levels it has', t.w.eval('STAGES')[game] == n);
@@ -429,6 +430,7 @@ async function small(half) {
   { t = await page('nanny'); const n = () => { t.M.begin(4); t.$('ok').click(); t.run(1); return t.M.s.opts.length; }, set = v => t.w.eval(`save.skill = ${v}`); set(0); const usual = n(); set(1); const more = n(); set(-1); const less = n(); check('levels fit the child: more or fewer choices', less == usual - 1 && more == usual + 1, [less, usual, more]);
     set(0); for (let i = 0; i < 2; i++) { t.M.begin(0); t.w.eval('slips = 0; win()'); } const up = t.M.save.skill; t.w.eval('slips = 4; win()'); const back = t.M.save.skill; t.w.eval('slips = 9; win()'); check('levels fit the child: mistakes make them easier', up == 1 && back == 0 && t.M.save.skill == -1, [up, back, t.M.save.skill]);
     t = await page('nanny', { nanny: '{"done":[0],"skill":"x"}' }); check('levels fit the child: a damaged save starts from the middle', t.M.save.skill === 0); }
+  { t = await page('paint'); t.M.begin(8); t.$('ok').click(); const q = t.M.s, no = q.pots.findIndex((_, c) => !q.copy.includes(c)); t.tap(q.pots[no].x, q.pots[no].y); for (let y = -140; y < 146; y += 9) for (let x = -146; x < 150; x += 9) t.tap(q.X + x * q.S, q.Y + y * q.S); check('paint: a wrong colour does not stay when copying a picture', t.M.s.fills.every(c => c == null), t.M.s.fills); }
   // після останнього рівня: інша гра з її значком
   { t = await page('sorter', { zoryk: '{"done":[0]}' }); t.w.eval('lv = 7; finished()'); const b = t.$('ok'); check('after the last level another game is offered', b.querySelector('img')?.src.endsWith('/garage/icon.svg') && /Гараж/.test(b.textContent), b.innerHTML); b.click(); await wait(400); check('the offered game opens', /garage/.test(frame.contentWindow.location.pathname)); }
   // читання вголос увімкнене з самого початку, і фраза, сказана до кінця завантаження, не губиться
@@ -531,7 +533,7 @@ async function garage() {
   const cards = () => [...t.w.document.querySelectorAll('[data-game]')];
   { t = await page('index.html'); const clean = t.$('lately').hidden; t = await page('index.html', { 'veselka-last': '["tidy","nope",7,"tidy","garage"]', wash: '{"done":[0]}' }); const row = [...t.$('lately').children].map(a => a.getAttribute('href'));
     check('all games: the last two games and a new one stand on top', clean && row.join() == 'tidy/,garage/,zoryk/' && t.$('lately').children[2].className == 'try', row); t = await page('index.html', { 'veselka-last': '{oops' }); check('all games: a damaged list of last games does no harm', t.$('lately').hidden); }
-  t = await page('index.html', { 'veselka-stars': '[3,2]', zoryk: '{"done":[0,1,2]}', garage: '{oops' }); check('all games: every game with its progress', cards().map(a => a.querySelector('i').textContent).join('|') == 'Пройдено 3 з 8' + '|'.repeat(cards().length - 1) && cards().every(a => a.querySelector('b').textContent), cards().map(a => a.innerText));
+  t = await page('index.html', { 'veselka-stars': '[3,2]', zoryk: '{"done":[0,1,2]}', garage: '{oops' }); check('all games: every game with its progress', cards().map(a => a.querySelector('i').textContent).join('|') == 'Пройдено 3 з 24' + '|'.repeat(cards().length - 1) && cards().every(a => a.querySelector('b').textContent), cards().map(a => a.innerText));
   { const sw = await (await fetch('../sw.js')).text(), m = await (await fetch('../manifest.webmanifest')).json(), root = new URL('../', location), lost = [...cards()].filter(a => !sw.includes(`'${a.dataset.game}/'`)).map(a => a.href);
     for (const f of [...m.icons, ...m.screenshots, ...m.shortcuts].map(o => o.src || o.url)) if (!(await fetch(new URL(f, root))).ok) lost.push(f); check('app: every game works offline, the manifest is complete', !lost.length, lost);
     const kept = sw.match(/'[^' ]+'/g).map(s => s.slice(1, -1)), out = []; // published pages may load only what sw.js keeps
@@ -555,10 +557,14 @@ async function garage() {
   }
   // усе, що нові ігри можуть сказати, записано
   { t = await page('sums/index.html'); const all = t.w.eval("[1,2,3,4,5,6,7,8,9,10].flatMap(n => [1,2,3,4,5].flatMap(k => [[n, k], [n, -k]])).filter(([x, y]) => x + y > 0 && x + y < 11).flatMap(p => ([a, b] = p, sentences(question() + ' Стало ' + few(total()) + '!')))"), l = [await head('siren', 'sums')]; check('sums: every example has a recorded voice', all.length > 200 && all.every(x => l.every(h => h[x])), all.filter(x => !l[0][x]).slice(0, 5));
-    t = await page('fishing/index.html'); const f = t.w.eval("[...LEVELS.flatMap(L => L.want), ...Object.keys(HUES4).map(c => ({ c })), { s: 'big' }, { s: 'small' }, { p: 'stripe' }, { p: 'dot' }, { p: 'star' }].map(request)"), q = [await head('siren', 'fishing')]; check('fishing: every request has a recorded voice', f.every(x => q.every(h => h[x])), f.filter(x => !q[0][x])); }
+    t = await page('fishing/index.html'); const f = t.w.eval("[...LEVELS.slice(0, tales0).flatMap(L => L.want), ...Object.keys(HUES4).map(c => ({ c })), { s: 'big' }, { s: 'small' }, { p: 'stripe' }, { p: 'dot' }, { p: 'star' }].map(request)"), q = [await head('siren', 'fishing')]; check('fishing: every request has a recorded voice', f.every(x => q.every(h => h[x])), f.filter(x => !q[0][x])); }
   // пригоди безкінечної дороги: трапляються всі, звичайна дорога їх не має
   { t = await page('garage/index.html'); t.M = t.w.garage; t.M.begin(0); t.$('card').close(); t.w.eval("mode = 'drive'"); t.run(200); const none = !t.M.s.sights.length; t.M.freeRide(); t.$('card').close(); t.w.eval("mode = 'drive'"); const met = new Set(); let most = 0; for (let i = 0; i < 900; i++) { t.run(1); most = Math.max(most, t.M.s.sights.length); for (const s of t.M.s.sights) if (s.on) met.add(s.k); }
     check('garage: puddles, friends, bridges and tunnels on the endless road only', none && [...met].sort().join() == 'bridge,friend,puddle,tunnel' && most < 8, [none, [...met], most]); }
+  // складність: вибір пам'ятається, пошкоджений відкидається, зайві деталі гаража не заважають закінчити
+  { t = await page('garage/index.html', { garage: '{"done":[0],"tab":2}' }); t.M = t.w.garage; t.M.begin(0); t.$('card').close(); const [all, own] = t.w.eval("[parts.length, CARS[0].slots.length]"); t.w.eval("mode = 'build'; for (const p of parts.filter(p => !p.odd)) fit(p, freeSlots(p.k)[0])"); check('garage: hard mode adds three wrong parts and can still be finished', all == own + 3 && t.w.eval('mode') == 'paint', [all, own]);
+    t = await page('ark/index.html', { ark: '{"tab":1}' }); check('difficulty: the choice is remembered', t.$('pick').children.length == 8 && t.$('grade').children[1].getAttribute('aria-pressed') == 'true');
+    t = await page('ark/index.html', { ark: '{"tab":"x"}' }); check('difficulty: a damaged choice becomes easy', t.$('grade').children[0].getAttribute('aria-pressed') == 'true'); }
   { t = await page('garage/index.html', { garage: '{"done":[0,1]}' }); const b = [...t.$('pick').children]; check('garage: levels are shown as cars, locked ones stay locked', b.length == t.w.garage.CARS.length && b.every(x => x.querySelector('canvas')) && !b[2].disabled && b[3].disabled); }
   const soon = async f => { for (let i = 0; i < 2000 && !f(); i++) await fetch('run.sh?' + i, { cache: 'no-store' }); await wait(50); };
   // успіхи у файл і на інший телефон: пройдене складається, чужі дані нічого не псують
@@ -573,7 +579,7 @@ async function garage() {
     t.$('more').click(); t.$('ok').click(); t.w.eval('slips = 9; another()'); check('endless mode: every task counts its own mistakes', t.w.eval('slips') === 0); }
   // кожен рівень починається на кожній складності
   t = await page('rails'); { const go = () => t.M.s.go; t.$('play').click(); t.$('ok').click(); t.at('pointerdown', go().x, go().y); t.run(400, () => t.M.s.rolling); const far = t.M.s.X; t.run(200, () => t.M.s.board > 0); const back = t.M.s.X; t.run(60, () => !t.M.s.board); check('rails: too far rolls back to the station', far > back && t.M.s.aboard.join() == 'hare', [far, back, t.M.s.aboard]); t.at('pointerup', go().x, go().y); }
-  for (const game of ['cards', 'flower', 'garland', 'hide', 'nanny', 'sums', 'tidy', 'clock', 'ears', 'rocket', 'stars', 'umbrella', 'rainbow', 'order', 'fire', 'train', 'rails', 'machines']) { t = await page(game + '/index.html'); let bad = ''; try { t.w.eval("for (const s of [-1, 0, 1]) { save.skill = s; for (let i = 0; i < LEVELS.length; i++) (lv = i, start(i), place()); if (LEVELS.endless) for (let n = 0; n < 40; n++) (LEVELS.free = LEVELS.endless(n), lv = 'free', start('free'), place()); }"); } catch (e) { bad = String(e); } check(game + ': every level starts at every difficulty', !bad, bad); }
+  for (const game of ['cards', 'flower', 'garland', 'hide', 'nanny', 'sums', 'tidy', 'clock', 'ears', 'rocket', 'stars', 'umbrella', 'rainbow', 'order', 'fire', 'train', 'rails', 'machines']) { t = await page(game + '/index.html'); let bad = ''; try { t.w.eval("for (const s of [-1, 0, 1]) { save.skill = s; for (let i = 0; i < LEVELS.length; i++) (lv = i, compose(i), start(i), place()); if (LEVELS.endless) for (let n = 0; n < 40; n++) (LEVELS.free = LEVELS.endless(n), lv = 'free', start('free'), place()); }"); } catch (e) { bad = String(e); } check(game + ': every level starts at every difficulty', !bad, bad); }
   // з чим дитина плутає: бачать дорослі, а «Додай і забери» частіше про це питає; сходинка рухає безкінечний режим
   { t = await page('sums/index.html', { 'veselka-learn': '{"sum3":3}', 'veselka-steps': '{"sum":1}' }); const totals = t.w.eval("lv = 1; LEVELS[1] = { ...LEVELS[1], op: '±', max: 5, by: 3 }; start(); Array.from({ length: 200 }, () => (deal(), total()))"), often = totals.filter(x => x == 3).length;
     check('sums: what was mixed up comes more often', often > 90 && often < 200, often);
@@ -605,7 +611,7 @@ async function garage() {
       en: { plan: "Object.values(DOINGS).flatMap(([, w]) => [w, `First: ${w.toLowerCase()}.`, `Then: ${w.toLowerCase()}.`])", talk: 'ASKS.map(a => a[1])', bubble: 'Object.values(TOYS).map(x => x.name[1])',
         cards: "Object.values(SETS).flat().flatMap(c => [big(word(c)), `Where is ${full(c)}?`, `This is ${full(c)}.`])",
         sums: "[1,2,3,4,5,6,7,8,9,10].flatMap(n => [1,2,3,4,5].flatMap(k => [[n, k], [n, -k]])).filter(([x, y]) => x + y > 0 && x + y < 11).map(p => ([a, b] = p, question() + ` Now there ${total() == 1 ? 'is' : 'are'} ${few(total())}!`))",
-        fishing: 'LEVELS.flatMap(L => L.want).map(request)', words: "[...'ABCXYZ'].map(letter)" } }))
+        fishing: 'LEVELS.slice(0, tales0).flatMap(L => L.want).map(request)', words: "[...'ABCXYZ'].map(letter)" } }))
       for (const [p, code] of Object.entries(all)) { t = await page(p + '/index.html', { 'veselka-lang': lang, 'veselka-voice': 'boyd' }); await t.w.eval('jobs.at(-1)'); lost.push(...t.w.eval(code + '.flatMap(sentences).filter(s => !pack[s])').map(s => p + ': ' + s)); }
     check('voices: both languages know names, questions, sums and plans', !lost.length, lost.slice(0, 8));
     t = await page('index.html', { 'veselka-lang': 'en' }); check('voices: English has the same choice of voice', !t.$('who').hidden && t.$('who').options.length == 2 && !/[а-яіїєґ]/i.test(t.$('who').textContent) && t.$('who').value == 'recorded'); }

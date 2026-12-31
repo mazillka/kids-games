@@ -200,6 +200,8 @@ const NEED = {
     ['Хоче літати! Підкинь вітерцю.', 'It wants to fly! Send some wind.'],
   ],
 };
+// бажання йдуть упереміш; літати хоче лише доросле пташеня, тож цього не просимо
+const worry = () => shuffleBag(Object.keys(NEED).filter((k) => k != 'fly'));
 let need = 0,
   opts = [],
   spots = [],
@@ -209,14 +211,23 @@ let need = 0,
   glad = 0,
   seenWarm = false,
   S = 1;
+LEVELS.task = ['Подивися на хмаринку й допоможи пташеняті!', 'Look at the cloud and help the chick!'];
+LEVELS.endless = (n) => ({
+  needs: Array.from({ length: Math.min(8, 3 + (n >> 1)) }, worry()),
+  age: (Math.random() * 6) | 0,
+  name: ['Няня без кінця', 'The Endless Nanny'],
+  ask: ['Доглядай пташенят, скільки хочеш!', 'Look after the chicks as long as you like!'],
+});
+// скільки пташеняті: у рівнях-історіях воно росте з кожним рівнем
+const age = (i) => LEVELS[i].age ?? i;
 const now = () => NEED[LEVELS[lv].needs[need]],
-  size = () => 0.62 + lv * 0.075;
+  size = () => 0.62 + age(lv) * 0.075;
 function choices() {
   const good = now()[0],
     other = shuffled(
       Object.keys(ICON).filter((k) => k != good && !(good == 'berry' && k == 'seed') && !(good == 'seed' && k == 'berry')),
     );
-  opts = shuffled([good, ...other.slice(0, amount(lv < 2 ? 2 : 3, 1))]);
+  opts = shuffled([good, ...other.slice(0, amount(lv < 2 ? 2 : 3 + (gradeOf(lv) == 2), 1))]);
   place();
 }
 function start() {
@@ -315,14 +326,14 @@ function scene() {
   const joy = mode == 'joy',
     happy = joy || glad > 0,
     z = size() * S,
-    fly = joy && lv == LEVELS.length - 1 && !calm,
+    fly = joy && lv == tales0 - 1 && !calm,
     up = fly ? Math.min(1, tm / 2) * H * 0.22 : happy && !calm ? Math.abs(Math.sin(T * 9)) * 14 * S : 0;
   at(p.x - 128 * S, p.y, S * 0.62, () => beast('bear', happy ? 1 : 0));
   at(p.x + (fly ? Math.sin(tm * 3) * 60 * S : 0), p.y - up, z, () => {
-    chick(happy, lv);
+    chick(happy, age(lv));
     if (seenWarm) P('M-34 -84 Q0 -66 34 -84', null, '#ff6f91', 14);
   });
-  if (lv < 4) at(p.x, p.y + 4 * S, z * 0.92, nest);
+  if (age(lv) < 4) at(p.x, p.y + 4 * S, z * 0.92, nest);
   if (joy) return;
   if (!happy && !gift) {
     const x = p.x + (W > H ? 150 : 44) * S,
@@ -356,8 +367,8 @@ function scene() {
 }
 const portrait = (i, done) => {
   at(88, 188, 0.56, () => beast('bear', done ? 0.01 : 0));
-  at(212, 176, 0.62 + i * 0.05, () => chick(done, i));
-  if (i < 4) at(212, 180, 0.66, nest);
+  at(212, 176, 0.62 + age(i) * 0.05, () => chick(done, age(i)));
+  if (age(i) < 4) at(212, 180, 0.66, nest);
 };
 cv.addEventListener('pointerdown', (e) => mode == 'play' && pick(near(spots, e)));
 keys(() => pick(opts.indexOf(now()[0])));

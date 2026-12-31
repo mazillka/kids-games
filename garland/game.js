@@ -97,6 +97,7 @@ const LEVELS = [
     ],
   },
 ];
+LEVELS.task = ['Продовж візерунок на гірлянді!', 'Carry on the pattern on the garland!'];
 LEVELS.endless = (n) => {
   const p = shuffled(n < 2 ? ['ab', 'aab', 'abb'] : ['aab', 'abc', 'aabb', 'abcb', 'abb'])[0],
     len = Math.min(10, p.length + 4 + (n >> 1));

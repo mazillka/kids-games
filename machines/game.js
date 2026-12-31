@@ -87,7 +87,7 @@ const PAINT = [
   ['#ff9a3c', '#dd7420'],
 ];
 const OWN = { dump: 5, digger: 0, police: 2, tractor: 3, mixer: 4, doctor: 1, dozer: 0, crane: 1 };
-const hidden = shuffleBag(LEVELS),
+const hidden = shuffleBag([...LEVELS]),
   coat = shuffleBag([...PAINT.keys()]);
 LEVELS.endless = () =>
   ongoing(
@@ -219,7 +219,7 @@ let dirty = new Set(), // клітинки з болотом, під якими 
   Y = 0;
 const lvl = () => LEVELS[lv],
   paintOf = (L) => L.paint ?? OWN[L.who],
-  reach = () => 30 - save.skill * 4; // радіус губки: кому важко, тому більша
+  reach = () => 30 - able() * 4; // радіус губки: кому важко, тому більша
 const onto = (canvas, w, h, f) => {
   const screen = g;
   canvas.width = w;

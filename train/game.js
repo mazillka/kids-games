@@ -89,10 +89,10 @@ const HUE = { red: '#ef5350', blue: '#4d9fe0', yellow: '#ffcb3d', green: '#58b56
     shape: ['circle', 'square', 'triangle', 'star'],
   },
   turn = shuffleBag(['box', 'beast', 'shape']);
-LEVELS.endless = (n) => {
+LEVELS.endless = (n, high) => {
   const by = turn(),
-    cars = shuffled(KINDS[by]).slice(0, Math.min(3, amount(2 + (n > 3 ? 1 : 0)))),
-    load = shuffled([...cars.keys(), ...cars.keys()]).slice(0, cars.length + 1);
+    cars = shuffled(KINDS[by]).slice(0, Math.min(high ? 4 : 3, amount(2 + (n > 3 ? 1 : 0) + (high ? 1 : 0)))),
+    load = shuffled([...cars.keys(), ...cars.keys()]).slice(0, Math.min(6, cars.length + (high ? 2 : 1)));
   return ongoing(
     ['Потяг без кінця', 'The Endless Train'],
     ['Чух їде від станції до станції.', 'Chuff goes from station to station.'],

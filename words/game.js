@@ -71,10 +71,11 @@ const ALL = Object.values(SETS).flat(),
   spell = (k) => [...tr(find(k)[0], find(k)[1]).toUpperCase()],
   PAINT = ['#ffb35c', '#8fd0ff', '#a5dd8a', '#ffa3bf', '#c9a8f0', '#ffe07a'];
 // щоразу слова трохи довші; лишаємо ті, що складаються з літер, які є в абетці
+LEVELS.task = ['Склади слова з літер!', 'Build the words from letters!'];
 LEVELS.endless = (n) => ({
   what: shuffled(
     ALL.map((c) => c[1]).filter(
-      (k) => spell(k).length > 2 && spell(k).length <= 4 + n && spell(k).every((c) => LETTERS().includes(c)),
+      (k) => spell(k).length > 2 && spell(k).length <= Math.min(8, 4 + n) && spell(k).every((c) => LETTERS().includes(c)),
     ),
   ).slice(0, 3),
   name: ['Слова без кінця', 'Endless Words'],
@@ -89,14 +90,14 @@ let round = 0, // котре слово рівня
   B = 40, // половина кубика
   view = { x: 0, y: 0, s: 1 };
 const what = () => LEVELS[lv].what[round],
-  ghost = () => lv < 2 || save.skill < 0; // бліді літери у віконцях підказують
+  ghost = () => lv < 2 || able() < 0; // бліді літери у віконцях підказують
 function start(i) {
   round = 0;
   deal(i);
 }
 function deal(i = lv) {
   const w = spell(LEVELS[i].what[round]),
-    more = i < 3 || save.skill < 0 ? 0 : (i < 6 ? 1 : 2) + save.skill,
+    more = i < 3 || able() < 0 ? 0 : (i < 6 ? 1 : 2) + able(),
     other = shuffled(LETTERS().filter((c) => !w.includes(c))).slice(0, more);
   misses = wait = 0;
   held = null;

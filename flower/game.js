@@ -106,6 +106,7 @@ const BG = {
   home: ['#ffe3c9', '#a9d98c', '#94cc78'],
 };
 const PETALS = ['#ff6f91', '#ffd23f', '#6fb6ff', '#a06fd6', '#ff9a3c', '#ffffff', '#ef4b45'];
+LEVELS.task = ['Знайди таку саму квітку!', 'Find the same flower!'];
 LEVELS.endless = (n) => {
   const [petals, middle] = shuffled(PETALS);
   return {

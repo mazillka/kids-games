@@ -137,6 +137,7 @@ let phase = 'listen', // listen: жабки співають, sing: черга �
   mouth = [0, 0, 0, 0, 0],
   frogs = [],
   S = 1;
+LEVELS.task = ['Послухай жабок і повтори їхню пісню!', 'Listen to the frogs and repeat their song!'];
 LEVELS.endless = (n) => {
   const frogs = Math.min(5, 3 + (n >> 1)),
     notes = [(Math.random() * frogs) | 0];

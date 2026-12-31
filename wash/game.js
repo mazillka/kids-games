@@ -154,6 +154,12 @@ let spots = [],
   S = 1,
   X = 0,
   Y = 0;
+LEVELS.task = ['Потри пальцем і змий увесь бруд!', 'Rub with your finger and wash off all the dirt!'];
+LEVELS.endless = () => ({
+  ...{ who: any(LEVELS.slice(0, tales0)).who, dirt: any(Object.keys(DIRT)) },
+  name: ['Лазня без кінця', 'The Endless Bath'],
+  ask: ['Мий друзів, скільки хочеш!', 'Wash your friends as long as you like!'],
+});
 function start(i) {
   phase = 0;
   finger = null;
@@ -169,7 +175,7 @@ function place() {
 const look = () => ({ spots, phase, S, X, Y });
 const wash = (s, n) => {
   if (s.v >= 1) return;
-  s.v = Math.min(1, s.v + n);
+  s.v = Math.min(1, s.v + n * [1, 0.75, 0.5][gradeOf(lv)]); // на складному тримається міцніше
   idle = 0;
   if (s.v < 1) return;
   tone([520, 880, 660][phase] + Math.random() * 200, 0.1, 'sine', 0.07, [760, 620, 900][phase]);

@@ -106,6 +106,38 @@ const spiral = () => {
 };
 LEVELS.find((L) => L.d == 'SPIRAL').d = spiral();
 const STEP5 = 5; // відстань між точками доріжки
+LEVELS.task = ['Проведи друга стежкою до кінця!', 'Lead your friend along the path to the end!'];
+// стежка хвилями: середня в один ряд, складна змійкою у два чи три ряди
+const wavy = (rows, waves) => {
+  const h = 270 / rows;
+  let d = '',
+    x0 = 0,
+    y0 = 0;
+  for (let r = 0; r < rows; r++)
+    for (let i = 0; i <= waves; i++) {
+      const k = r % 2 ? 1 - i / waves : i / waves,
+        x = 55 + k * 250,
+        y = 75 + h * (r + 0.5) + (i % 2 ? -1 : 1) * h * (rows > 1 ? 0.2 : 0.22 + Math.random() * 0.26),
+        side = i ? 0 : r % 2 ? 26 : -26; // поворот на новий ряд
+      d += d
+        ? i
+          ? `C${(x0 + x) / 2} ${y0} ${(x0 + x) / 2} ${y} ${x} ${y}`
+          : `C${x0 + side} ${y0} ${x + side} ${y} ${x} ${y}`
+        : `M${x} ${y}`;
+      x0 = x;
+      y0 = y;
+    }
+  return d;
+};
+LEVELS.endless = (n) => {
+  const { who, goal, bg, road } = any(LEVELS.slice(0, tales0));
+  return {
+    ...{ who, goal, bg, road },
+    d: n > 4 ? wavy(n > 8 ? 3 : 2, 2 + (n % 2)) : wavy(1, 2 + n),
+    name: ['Стежки без кінця', 'Endless Paths'],
+    ask: ['Веди друзів стежками, скільки хочеш!', 'Lead your friends along the paths as long as you like!'],
+  };
+};
 const pathOf = (d) => {
   const e = document.createElementNS('http://www.w3.org/2000/svg', 'path');
   e.setAttribute('d', d);
@@ -126,7 +158,7 @@ const BALLS = 6,
   X = (p) => F.x + p.x * F.s,
   Y = (p) => F.y + p.y * F.s,
   // як далеко палець може бути від доріжки: товщина пальця, а кому важко, тому більше
-  slack = () => Math.max(46 * F.s, 40 * U) * (save.skill < 0 ? 1.5 : save.skill ? 0.85 : 1);
+  slack = () => Math.max(46 * F.s, 40 * U) * (able() < 0 ? 1.5 : able() ? 0.85 : 1);
 function start(i) {
   pts = pathOf(LEVELS[i].d);
   pos = got = 0;

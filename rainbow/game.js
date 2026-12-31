@@ -132,7 +132,7 @@ LEVELS.endless = (n) => {
   const hero = saved;
   do saved = pal();
   while (saved == hero);
-  const hard = Math.min(4, (n >> 1) + save.skill + 1);
+  const hard = Math.min(4, (n >> 1) + able() + 1);
   return ongoing(
     ['Веселка без кінця', 'Endless Rainbow'],
     ['Хмаринки все йдуть і йдуть.', 'The clouds keep coming and coming.'],

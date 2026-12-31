@@ -25,6 +25,7 @@ const NEED = 5,
 {
   const p = json('garage');
   save.done = numbers(p?.done, CARS.length);
+  save.tab = tier = [1, 2].includes(p?.tab) ? p.tab : 0;
   for (const i of save.done) if (COLORS.includes(p?.colors?.[i])) save.colors[i] = p.colors[i];
 }
 const remember = () => keep('garage', JSON.stringify(save));
@@ -71,12 +72,13 @@ function fit(p, s) {
   p.slot = s;
   idle = 0;
   const n = parts.filter((q) => q.slot).length,
+    all = CARS[lv].slots.length,
     at = spotOf(s);
   tone(330 + n * 60, 0.12, 'square', 0.04);
   tune([523 + n * 40, 784 + n * 40], 0.09);
   burst(at.x, at.y, 12, [AMBER, '#fff8ea', '#ff6f91']);
-  tell(tr(`Готово деталей: ${n} з ${parts.length}`, `Parts done: ${n} of ${parts.length}`));
-  if (n < parts.length) return;
+  tell(tr(`Готово деталей: ${n} з ${all}`, `Parts done: ${n} of ${all}`));
+  if (n < all) return;
   mode = 'paint';
   tune([523, 659, 784, 1047]);
   cans();
@@ -265,7 +267,8 @@ function buildDraw() {
       hot = held?.k == s[0];
     g.save();
     g.globalAlpha = hot && !calm ? 0.5 + Math.sin(T * 8) * 0.2 : 0.3;
-    at(q.x, q.y, Z * (hot ? 1.08 : 1), PART[s[0]]);
+    // тінь деталі підказує форму; на вищих складностях лише кружечок
+    if (!tier) at(q.x, q.y, Z * (hot ? 1.08 : 1), PART[s[0]]);
     g.restore();
     g.setLineDash([7, 7]);
     g.strokeStyle = '#fff8ea';
@@ -277,12 +280,12 @@ function buildDraw() {
   }
   if (mode != 'paint')
     for (const p of [...parts.filter((p) => p != held), ...(held ? [held] : [])]) {
-      if (p.slot) continue;
+      if (p.slot || (p.odd && mode != 'build')) continue;
       if (p != held) E(p.hx, p.hy, 56 * Z, 56 * Z, '#fff8ea66');
       at(p.x, p.y, Z * (p == held ? 1.15 : 0.95), PART[p.k]);
     }
   if (idle > 5 && mode == 'build' && !held) {
-    const p = parts.find((p) => !p.slot),
+    const p = parts.find((p) => !p.slot && !p.odd),
       q = spotOf(freeSlots(p.k)[0]),
       k = calm ? 1 : Math.min(1, ((T % 2.4) / 1.6) ** 1.5);
     at(p.hx + (q.x - p.hx) * k + 14, p.hy + (q.y - p.hy) * k + 20, Math.max(0.55, Z * 0.7), hand);
@@ -297,7 +300,7 @@ const apple = () => (
 );
 function titleDraw() {
   const y = TH * 0.62,
-    s = Math.min(W / 440, TH / 600),
+    s = Math.min(W / 440, TH / 720),
     n = save.done.at(-1) ?? 0;
   meadow(y, 0);
   g.fillStyle = '#8a8fa3';
@@ -343,6 +346,7 @@ function home() {
   $('title').hidden = false;
   $('home').hidden = true;
   picker(CARS, save.done, begin);
+  gradeRow(save, remember, home);
   resize();
 }
 const portrait = (i, c) => () => at(150, 184, 0.72, () => car(CARS[i], c));
@@ -360,8 +364,17 @@ function rest() {
 }
 // перемішуємо щоразу однаково для рівня, щоб деталі не лежали в порядку місць
 function scatter(i) {
-  const q = rnd(17 + i);
-  return CARS[i].slots.map((s) => ({ k: s[0], o: q(), slot: null, x: 0, y: 0 })).sort((a, b) => a.o - b.o);
+  const q = rnd(17 + i),
+    own = CARS[i].slots.map((s) => s[0]),
+    // на складному поруч лежать і деталі від інших машин
+    odd =
+      tier == 2
+        ? Object.keys(PART)
+            .filter((k) => !own.includes(k))
+            .sort(() => Math.random() - 0.5)
+            .slice(0, 3)
+        : [];
+  return [...own, ...odd].map((k, j) => ({ k, odd: j >= own.length, o: q(), slot: null, x: 0, y: 0 })).sort((a, b) => a.o - b.o);
 }
 function begin(i) {
   if (asleep()) return rest();

@@ -161,6 +161,7 @@ const HOME4 = {
 };
 const BOOKS = Object.fromEntries(['#ef4b45', '#4d9fe0', '#58b56c', '#a06fd6'].map((c) => [c, book(c)]));
 for (const k in HOME4) HOME4[k].draw = pic(HOME4[k].draw, 3);
+LEVELS.task = ['Розклади речі по місцях!', 'Put the things in their places!'];
 LEVELS.endless = (n) => ({
   to: shuffled(Object.keys(HOME4)).slice(0, Math.min(4, 2 + (n >> 1))),
   n: 2 + (n % 2),

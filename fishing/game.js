@@ -85,6 +85,7 @@ const request = (w) => {
   const after = (l) => (w.p ? ' ' + SAY.p[w.p][l] : w.n ? [' з числом ', ' number '][l] + SAY.n[w.n][l] : '');
   return tr(`Злови ${before(0)}рибку${after(0)}!`, `Catch a ${before(1)}fish${after(1)}!`);
 };
+LEVELS.task = ['Слухай, яку рибку просить ведмедик, і злови її!', 'Listen for the fish Bear wants and catch it!'];
 LEVELS.endless = (n) => {
   const any = shuffled([
     ...['red', 'yellow', 'green', 'blue', 'purple'].map((c) => ({ c })),

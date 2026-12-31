@@ -1,6 +1,7 @@
 /* Перебіг рівнів: титул, картка з проханням, гра, радість, картка «дякую».
    Гра з LEVELS.endless(n) має ще й безкінечний режим: n-те завдання живе під ключем 'free', поза списком рівнів, і наліпок не дає.
    Поле say завдання (перше речення про нього) гра промовляє сама, бо картки між завданнями немає.
+   Така гра має й дві вищі складності: їхні рівні складає LEVELS.craft(n, складно) або той самий endless, прохання LEVELS.task.
    Гра має LEVELS ({name, ask, end}), start(i), play(dt), place(), scene(), portrait(i, done), REST і наприкінці кличе levels('ключ'). */
 let mode = 'title', // title, card, play, joy
   /** @type {any} номер рівня або 'free' */
@@ -12,7 +13,9 @@ let mode = 'title', // title, card, play, joy
 const save = { done: [], skill: 0, clean: 0 }; // skill: −1 легше, 1 важче; clean: скільки рівнів поспіль без помилок
 let slips = 0; // помилки за весь рівень
 // скільки варіантів показати: менше, якщо дитині важко, і більше, якщо легко
-const amount = (n, min = 2) => Math.max(min, n + save.skill);
+// на складних рівнях додаємо ще одну сходинку
+const able = () => Math.max(-1, Math.min(1, save.skill + +(gradeOf(lv) == 2)));
+const amount = (n, min = 2) => Math.max(min, n + able());
 function weigh() {
   save.clean = slips ? 0 : save.clean + 1;
   if (slips > 3 || save.clean > 1) {
@@ -37,8 +40,10 @@ function home() {
   hush();
   $('title').hidden = false;
   $('home').hidden = true;
-  picker(LEVELS, save.done, begin);
-  if (LEVELS.endless) moreButton();
+  if (tales0) {
+    gradePicker(LEVELS, save, begin, () => keep(KEY, JSON.stringify(save)), home);
+    moreButton();
+  } else picker(LEVELS, save.done, begin);
   resize();
 }
 let lap = 0; // котре завдання безкінечного режиму
@@ -64,6 +69,15 @@ function another() {
   resize();
   if (LEVELS.free.say) say(tr(...LEVELS.free.say));
 }
+// новий рівень складаємо перед самим початком: щоразу інший. Середні ростуть повільно, складні починають там, де середні скінчилися
+function compose(i) {
+  const t = gradeOf(i),
+    k = stepIn(i);
+  if (!t) return;
+  const L = (LEVELS.craft ?? LEVELS.endless)(t == 1 ? 1 + (k >> 1) : 5 + k, t == 2),
+    { name, end, ask } = LEVELS[i];
+  LEVELS[i] = { ...L, name, end, ask: L.say ?? ask };
+}
 function begin(i) {
   if (asleep()) {
     home();
@@ -84,6 +98,7 @@ function begin(i) {
   $('home').hidden = false;
   if (history.state != 'dig') history.pushState('dig', '');
   slips = 0;
+  compose(i);
   start(i);
   resize();
   const L = LEVELS[i];
@@ -151,6 +166,7 @@ const button = (p, on, f, s = 1) => {
   at(p.x, p.y, (p.r / 50) * s, f);
 };
 const near = (list, e, k = 1.12) => list.findIndex((p) => Math.hypot(p.x - e.clientX, p.y - e.clientY) < p.r * k);
+const any = (a) => a[(Math.random() * a.length) | 0];
 const shuffled = (a) =>
   a
     .map((v) => [Math.random(), v])
@@ -240,6 +256,8 @@ function keys(f) {
 function levels(key) {
   KEY = key;
   const old = json(key);
+  if (LEVELS.endless) addGrades(LEVELS, old, LEVELS.task ?? ['', '']);
+  if (tier) save.tab = tier;
   save.done = numbers(old?.done, LEVELS.length);
   save.skill = [-1, 1].includes(old?.skill) ? old.skill : 0;
   cv.setAttribute('role', 'application');

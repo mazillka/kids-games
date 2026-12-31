@@ -115,7 +115,6 @@ const write = (s, x, y, size, c = INK) => {
   g.fillStyle = c;
   g.fillText(s, x, y);
 };
-const any = (a) => a[(Math.random() * a.length) | 0];
 cv.addEventListener('pointerdown', (e) => {
   if (mode != 'play') return;
   const i = near(spots, e);

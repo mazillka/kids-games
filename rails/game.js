@@ -7,7 +7,7 @@ const LEVELS = [
     name: ['Перша поїздка', 'The first ride'],
     ask: [
       'Ведмедик Чух кличе тебе в кабіну. Тримай зелену кнопку, і потяг поїде. Відпусти, і він зупиниться. Забери зайчика!',
-      'Choo the bear invites you to drive. Hold the green button to go. Let go to stop. Pick up the little hare!',
+      'Chuff the bear invites you to drive. Hold the green button to go. Let go to stop. Pick up the little hare!',
     ],
     end: ['Зайчик удома. Ти справжній машиніст!', 'The hare is home. You are a real train driver!'],
   },
@@ -74,7 +74,7 @@ const LEVELS = [
       'Найдовша дорога! Тут є все: міст, розвилка, овечка і світлофор.',
       'The longest road! It has everything: a bridge, a fork, a sheep and a signal.',
     ],
-    end: ['Чух дарує тобі свій кашкет машиніста!', 'Choo gives you his very own driver’s cap!'],
+    end: ['Чух дарує тобі свій кашкет машиніста!', 'Chuff gives you his very own driver’s cap!'],
   },
 ];
 const guest = shuffleBag(['hare', 'elephant', 'fox', 'pig', 'mouse', 'lion', 'raccoon']),
@@ -88,7 +88,10 @@ LEVELS.endless = (n) => {
     ['Дорога без кінця', 'The Endless Railway'],
     ['Рейки біжать далеко-далеко.', 'The rails run far, far away.'],
     ['Забери друзів і їдь додому!', 'Pick up the friends and take them home!'],
-    { road: [['stop', guest()], thing(), ['stop', guest()], thing()], night: n % 4 == 3 },
+    {
+      road: Array.from({ length: Math.min(9, 4 + (n >> 1)) }, (_, i) => (i % 3 ? thing() : ['stop', guest()])),
+      night: n % 4 == 3,
+    },
   );
 };
 const STEP = 624, // відстань між пригодами: шість шматків рейок
@@ -114,7 +117,7 @@ let road = [], // {k, x, who, no, up, t}: t рахує час відтоді, я
   horn = { x: 0, y: 0, r: 40 };
 const lvl = () => LEVELS[lv],
   now = () => road[n],
-  margin = () => 120 - save.skill * 25, // як далеко від середини станції можна стати
+  margin = () => 120 - able() * 25, // як далеко від середини станції можна стати
   sx = (x) => W * 0.42 + (x - X) * S,
   blocked = () => GAP[now()?.k] && now().x - GAP[now().k] - X < 3,
   // біля станції велика кнопка просить відпустити

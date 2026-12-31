@@ -154,8 +154,23 @@ let fills = [],
   Y = 0,
   R = 1,
   pots = [];
-const areas = LEVELS.map((L) => L.p.map((d) => new Path2D(d)));
+LEVELS.task = ['Розфарбуй так, як на маленькому малюнку!', 'Paint it just like the little picture!'];
+// той самий малюнок в інших барвах; на складному кожна частина має свій колір
+LEVELS.endless = (n, high) => {
+  const { p, c, more } = any(LEVELS.slice(0, tales0)),
+    other = shuffled([...COLORS.keys()]);
+  return {
+    ...{ p, more },
+    c: high ? p.map((_, i) => other[i % 8]) : c.map((k) => other[k]),
+    copy: true,
+    name: ['Фарби без кінця', 'Endless Paints'],
+    ask: ['Фарбуй, як на зразку, скільки хочеш!', 'Copy the colours as long as you like!'],
+  };
+};
+let areas = [];
 function start() {
+  areas = LEVELS[lv].p.map((d) => new Path2D(d));
+  seen = {};
   fills = LEVELS[lv].p.map(() => null);
   color = 0;
   dabs = 0;
@@ -165,6 +180,7 @@ function place() {
   S = wide ? Math.min((W * 0.56) / 320, (H - 30) / 320) : Math.min(W / 330, (H * 0.56) / 310);
   X = wide ? W * 0.4 : W / 2;
   Y = wide ? H / 2 : H * 0.4;
+  if (LEVELS[lv]?.copy) wide ? (X = W * 0.5) : ((S *= 0.84), (Y = H * 0.47)); // місце для зразка
   R = wide ? Math.min(H / 11, W / 26) : Math.min(W / 10.5, H / 18);
   pots = COLORS.map((_, i) =>
     wide
@@ -172,9 +188,15 @@ function place() {
       : { x: W / 2 + ((i % 4) - 1.5) * R * 2.45, y: H * 0.8 + ((i >> 2) - 0.5) * R * 2.45 },
   );
 }
-const look = () => ({ fills, color, S, X, Y, pots, total: LEVELS[lv].p.length });
+const look = () => ({ fills, color, S, X, Y, pots, total: LEVELS[lv].p.length, copy: LEVELS[lv].copy && LEVELS[lv].c });
 function fill(i) {
   if (fills[i] == color) return;
+  if (LEVELS[lv].copy && LEVELS[lv].c[i] != color) {
+    slips++;
+    idle = 0;
+    nope();
+    return say(tr('Подивися на зразок!', 'Look at the little picture!'));
+  }
   fills[i] = color;
   dabs++;
   rest = 1.1;
@@ -194,6 +216,12 @@ function drawing(i, f) {
   LEVELS[i].p.forEach((d, j) => P(d, f(j), INK, 5));
   LEVELS[i].more();
 }
+// зразок над малюнком або ліворуч від нього
+const sample = () =>
+  at(W > H ? W * 0.13 : W / 2, W > H ? H * 0.6 : (62 * U + Y - 150 * S) / 2, S * 0.36, () => {
+    P('M-150 -160 H150 V160 H-150Z', '#fff', INK, 9);
+    drawing(lv, (j) => COLORS[LEVELS[lv].c[j]]);
+  });
 const brush = (c) => (
   P('M10 -14 L46 -62', null, '#c98544', 11),
   P('M2 -4 L14 -20', null, '#b6bccb', 15),
@@ -238,6 +266,7 @@ function scene() {
     drawing(lv, (j) => (fills[j] == null ? '#fff' : COLORS[fills[j]])),
   );
   if (joy) return;
+  if (LEVELS[lv].copy) sample();
   const now = mode == 'play';
   pots.forEach((p, i) => {
     const on = i == color;
@@ -255,15 +284,14 @@ function scene() {
 const hit = (i, x, y) => {
   g.save();
   g.setTransform(1, 0, 0, 1, 0, 0);
-  const r = g.isPointInPath(areas[lv][i], x, y);
+  const r = g.isPointInPath(areas[i], x, y);
   g.restore();
   return r;
 };
 // видима точка частини: верхні частини закривають нижні
-const seen = {};
+let seen = {};
 function spot(i) {
-  const k = lv + '-' + i;
-  if (!seen[k]) {
+  if (!seen[i]) {
     let best = null,
       room = -1;
     for (let y = -146; y < 146; y += 7)
@@ -274,11 +302,11 @@ function spot(i) {
         while (r < 30 && free(x + r + 6, y) && free(x - r - 6, y) && free(x, y + r + 6) && free(x, y - r - 6)) r += 6;
         if (r > room) ((room = r), (best = { x, y }));
       }
-    seen[k] = best;
+    seen[i] = best;
   }
-  return { x: X + seen[k].x * S, y: Y + seen[k].y * S };
+  return { x: X + seen[i].x * S, y: Y + seen[i].y * S };
 }
-const part = (x, y) => areas[lv].findLastIndex((_, i) => hit(i, x, y));
+const part = (x, y) => areas.findLastIndex((_, i) => hit(i, x, y));
 // малий палець може трохи промахнутися
 const touch = (x, y) => {
   for (const r of [0, 9, 18])

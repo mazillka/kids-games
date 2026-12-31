@@ -145,7 +145,7 @@ const LEVELS = [
     ],
   },
 ];
-const visit = shuffleBag(LEVELS),
+const visit = shuffleBag([...LEVELS]),
   guest = shuffleBag(['hare', 'mouse', 'pig', 'fox', 'sheep', 'raccoon', 'bear', 'lion']);
 LEVELS.endless = (n) => {
   const L = visit();

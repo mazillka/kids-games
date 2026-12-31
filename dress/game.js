@@ -299,11 +299,25 @@ let clothes = [], // {k, on, x, y, hx, hy, s}
   no = 0, // тваринка хитає головою
   P0 = { x: 0, y: 0, s: 1 }; // де стоїть тваринка
 const lvl = () => LEVELS[lv];
+LEVELS.task = ['Подивися, що надворі, і вдягни друга!', 'Look at the place and dress your friend!'];
+LEVELS.endless = (n) => {
+  const themes = LEVELS.slice(0, tales0 - 1), // останній рівень без завдання, там одягають будь-що
+    { bg, need, tip } = any(themes),
+    // зайве беремо таке, що до цього місця точно не пасує
+    other = [...new Set(themes.filter((L) => L.bg != bg).flatMap((L) => L.need))].filter((k) => !need.includes(k));
+  return {
+    ...{ bg, need, tip },
+    who: any(themes).who,
+    extra: shuffled(other).slice(0, n > 4 ? 5 : 3),
+    name: ['Гардероб без кінця', 'The Endless Wardrobe'],
+    ask: ['Одягай друзів, скільки хочеш!', 'Dress your friends as long as you like!'],
+  };
+};
 function start(i) {
   const L = LEVELS[i];
   misses = no = 0;
   held = null;
-  clothes = shuffled([...L.need, ...L.extra.slice(save.skill < 0)]).map((k) => ({ k, on: false, x: 0, y: 0 }));
+  clothes = shuffled([...L.need, ...L.extra.slice(able() < 0)]).map((k) => ({ k, on: false, x: 0, y: 0 }));
 }
 function place() {
   const wide = W > H,

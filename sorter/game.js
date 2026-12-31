@@ -83,6 +83,7 @@ const HUED = {
     orange: ['carrot', 'orange', 'fox'],
   },
   some = (list, n) => shuffled(list).slice(0, n);
+LEVELS.task = ['Поклади кожну річ на її місце!', 'Put everything in its place!'];
 LEVELS.endless = (n) => ({
   ...(n % 3 == 1
     ? { kind: 'hue', what: some(Object.keys(HUED), n > 4 ? 3 : 2).map((k) => `${k}: ${some(HUED[k], n > 4 ? 2 : 3).join(', ')}`) }

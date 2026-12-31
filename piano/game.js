@@ -75,6 +75,21 @@ const WHITE = [0, 2, 4, 5, 7, 9, 11, 12],
     [10, 5],
   ], // нота і біла клавіша ліворуч
   HUE = ['#ff5d5d', '#ff9a3c', '#ffd23f', '#58b56c', '#3aa6a0', '#4d9fe0', '#7a5bd0', '#ff6f91'];
+LEVELS.task = ['Торкайся клавіш, що світяться, і зіграй нову мелодію!', 'Touch the glowing keys and play a new tune!'];
+// мелодія з двох мотивів, а б а, і повернення додому на першу ноту: так вона звучить завершеною
+const melody = (len, leap) => {
+  const walk = (k) =>
+    Array.from({ length: len }, () => (k = Math.max(0, Math.min(7, k + any(leap ? [-3, -2, -1, 1, 2, 3] : [-1, -1, 0, 1, 1])))));
+  const a = walk(2),
+    b = walk(4);
+  return [...a, ...b, ...a, 1, 0].join(' ');
+};
+LEVELS.endless = (n) => ({
+  who: any(LEVELS.slice(0, tales0)).who,
+  song: melody(Math.min(8, 3 + (n >> 1)), n > 4),
+  name: ['Концерт без кінця', 'The Endless Concert'],
+  ask: ['Грай нові мелодії, скільки хочеш!', 'Play new tunes as long as you like!'],
+});
 let at0 = 0, // скільки нот уже зіграно правильно
   down = {}, // клавіша -> скільки ще світиться
   notes = [], // нотки, що злітають
@@ -181,7 +196,10 @@ function scene() {
     note(W / 2 + 112 * s, K.y - 120 * s, 0.9 * s, '#6fb6ff', 0.2);
     return keyboard(W / 2 - 152 * s, K.y - 14 * s, 38 * s, 116 * s, 4);
   }
-  hall(['#6b3f7d', '#2a3170', '#4a6fa5', '#3f5f86', '#d98a5a', '#5fa866', '#3aa6a0', '#6b3f7d'][lv]);
+  hall(
+    ['#6b3f7d', '#2a3170', '#4a6fa5', '#3f5f86', '#d98a5a', '#5fa866', '#3aa6a0', '#6b3f7d'][gradeOf(lv) ? lv % 8 : lv] ??
+      '#2a3170',
+  );
   const s = Math.min((K.y - 70 * U) / 330, W / 420),
     hop = calm ? 0 : (mode == 'joy' ? Math.abs(Math.sin(T * 6)) : dance) * 26 * s;
   at(
@@ -212,7 +230,7 @@ const portrait = (i, done) => {
   down = {};
   keyboard(70, 142, 20, 48, -1);
   down = was;
-  note(56, 80, 1, HUE[i], -0.2);
+  note(56, 80, 1, HUE[i % 8], -0.2);
   if (done) (note(246, 74, 1.1, HUE[(i + 3) % 8], 0.2), note(220, 40, 0.7, HUE[(i + 5) % 8]));
 };
 cv.addEventListener('pointerdown', (e) => mode == 'play' && press(under(e.clientX, e.clientY)));

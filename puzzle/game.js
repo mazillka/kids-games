@@ -223,8 +223,9 @@ const SKIES = [
   ['#d6ccf5', '#b9a3e3', '#9d84d1'],
   ['#dff0fb', '#ffffff', '#e6eef8'],
 ];
+LEVELS.task = ['Склади картинку зі шматочків!', 'Put the picture together!'];
 LEVELS.endless = (n) => {
-  const { c, r } = LEVELS[Math.max(0, Math.min(LEVELS.length - 1, n + save.skill))],
+  const { c, r } = LEVELS[Math.max(0, Math.min(tales0 - 1, n + able()))],
     sky = shuffled(SKIES)[0],
     pics = shuffled(['animals', 'zoo', 'birds', 'garden', 'toys', 'food', 'transport', 'bugs'].flatMap((k) => SETS[k])).slice(
       0,
@@ -241,6 +242,8 @@ LEVELS.endless = (n) => {
     ask: ['Складай картинки, скільки хочеш! Щоразу буде нова.', 'Put pictures together as long as you like! Each one is new.'],
   };
 };
+// у нових рівнів картинка щойно складена, як у безкінечному режимі
+const sceneOf = (i) => SCENES[gradeOf(i) ? 'free' : i];
 let bits4 = [], // шматочки
   misses = 0,
   pic4 = null, // готова картинка на окремому полотні
@@ -312,7 +315,7 @@ function place() {
   const old = g;
   g = pic4.getContext('2d');
   g.scale((B * DPR) / 300, (B * DPR) / 300);
-  SCENES[lv]();
+  sceneOf(lv)();
   // шматочки малюємо раз: далі це просто картинки
   const pad = Math.min(cw, ch) * 0.28;
   for (const p of bits4) {
@@ -446,7 +449,7 @@ function scene() {
 }
 const portrait = (i, done) => {
   P('M52 2 H248 V198 H52Z', '#fff', done ? '#ffb52e' : INK, 5);
-  at(54, 4, 0.64, SCENES[i]);
+  at(54, 4, 0.64, sceneOf(i));
   if (!done) P('M150 4 V196 M54 100 H246', null, '#fff', 5);
 };
 keys(() => {

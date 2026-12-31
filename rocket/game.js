@@ -116,7 +116,7 @@ LEVELS.endless = (n) => {
       `${red} ${red < 5 ? 'червоні' : 'червоних'}!` + (blue ? ` ${blue} блакитні!` : ''),
       `${red} red stars!` + (blue ? ` ${blue} blue stars!` : ''),
     ],
-    { want: [red, blue], dots: +(n < 2 || save.skill < 0), who: crew(), to: ['cloud', 'moon', 'cake', 'ring'][some(0, 3)] },
+    { want: [red, blue], dots: +(n < 2 || able() < 0), who: crew(), to: ['cloud', 'moon', 'cake', 'ring'][some(0, 3)] },
   );
 };
 const HUE = ['#ff5d78', '#5fb4ea'];

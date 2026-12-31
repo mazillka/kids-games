@@ -156,8 +156,9 @@ let spots = [], // {who, found, pop, shake}
   found = 0,
   misses = 0,
   S = 1;
+LEVELS.task = ['Знайди всіх друзів, що сховалися!', 'Find all the friends who are hiding!'];
 LEVELS.endless = (n) => {
-  const { bg, by } = shuffled(LEVELS)[0];
+  const { bg, by } = shuffled(LEVELS.slice(0, tales0))[0];
   return {
     bg,
     by,

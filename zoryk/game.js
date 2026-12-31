@@ -220,8 +220,63 @@ let mode = 'title', // title, card, dig, joy
   flow = 0,
   digs = 0,
   signs = []; // навчання: закопані знаки {sym, r, x}
+// нові рівні: шукати загублене під землею. Мапу складаємо самі й перевіряємо, що до всього можна докопатися
+const LOST = LEVELS.filter((L) => L.things);
+function digging(i) {
+  const high = gradeOf(i) == 2,
+    L = LOST[(Math.random() * LOST.length) | 0],
+    count = high ? 7 + (stepIn(i) >> 2) : 4 + (stepIn(i) >> 2),
+    any = (n) => (Math.random() * n) | 0;
+  let map;
+  do {
+    map = Array.from({ length: 11 }, () => Array(9).fill('.'));
+    map[0][0] = 'Z';
+    map[0][4 + any(5)] = 'F';
+    const put = (c, n, from) => {
+      while (n) {
+        const r = from + any(11 - from),
+          x = any(9);
+        if (map[r][x] == '.') ((map[r][x] = c), n--);
+      }
+    };
+    put('t', 1, 7);
+    put('o', count, 2);
+    put('#', high ? 16 + stepIn(i) : 7 + stepIn(i), 1);
+  } while (!open(map));
+  const { name, end, ask } = LEVELS[i];
+  LEVELS[i] = {
+    ...{ name, end, ask },
+    friend: L.friend,
+    treasure: LEVELS[any(tales0)].treasure,
+    dark: high && stepIn(i) % 2 == 1,
+    things: Array.from({ length: count }, (_, k) => L.things[k % L.things.length]),
+    map: map.map((r) => r.join('')),
+  };
+}
+function open(map) {
+  const seen = new Set(),
+    walk = (r, x) => {
+      const k = r * 9 + x;
+      if (!map[r]?.[x] || map[r][x] == '#' || seen.has(k)) return;
+      seen.add(k);
+      for (const [a, b] of [
+        [0, 1],
+        [1, 0],
+        [0, -1],
+        [-1, 0],
+      ])
+        walk(r + a, x + b);
+    };
+  walk(0, 0);
+  return map.every((row, r) => row.every((c, x) => !/[otF]/.test(c) || seen.has(r * 9 + x)));
+}
 const save = { done: [], gems: [] };
 {
+  addGrades(LEVELS, json('zoryk'), [
+    'Знайди все, що загубилося під землею, і принеси назад!',
+    'Find everything that got lost underground and bring it back!',
+  ]);
+  save.tab = tier;
   const p = json('zoryk'),
     list = (a) => numbers(a, LEVELS.length);
   save.done = list(p?.done);
@@ -667,6 +722,7 @@ function hint() {
 function draw() {
   g.setTransform(DPR, 0, 0, DPR, 0, 0);
   if (mode == 'title') {
+    g.drawImage(back, 0, 0, W, H); // нижче за малюнок теж трава
     g.drawImage(back, 0, 0, W, TH);
     return titleDraw();
   }
@@ -813,7 +869,9 @@ function home() {
   hush();
   $('title').hidden = false;
   $('home').hidden = true;
-  picker(LEVELS, save.done, begin, (L, i) => (save.gems.includes(i) ? tr(', скарб знайдено', ', treasure found') : ''));
+  gradePicker(LEVELS, save, begin, remember, home, (_, i) =>
+    save.gems.includes(i) ? tr(', скарб знайдено', ', treasure found') : '',
+  );
   resize();
 }
 function rest() {
@@ -830,6 +888,7 @@ function rest() {
 }
 function begin(i) {
   if (asleep()) return rest();
+  if (gradeOf(i)) digging(i);
   const L = LEVELS[i];
   lv = i;
   kind = '';

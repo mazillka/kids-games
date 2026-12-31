@@ -34,6 +34,9 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 - **The Choo-Choo Train:** drag boxes and passengers into their wagons by colour, picture or shape, then press the whistle. For children from 3. 8 levels and “Without End”.
 - **Drive the Train:** hold the green button to go, let go to stop at the stations, wait at the red light, wake the sheep with the whistle and choose the track at the fork. Whoever goes too far rolls back by itself. For children from 3. 8 levels and “Without End”.
 - **The Truck Wash:** rub the mud off and find out which machine is hiding: a digger, a dump truck, a tractor and more. For children from 3. 8 levels and “Without End”.
+- **Three difficulties:** one, two or three stars under Play. One star is the story as before. Two and three stars add eight levels each to Zoryk and 29 small games. They are open from the start and different every time: more cards, longer words, bigger numbers, darker tunnels. In the garage two stars hide the hint shapes, and three stars also mix in parts that do not fit.
+- **Colour by example:** on two and three stars the painter shows a small picture to copy.
+- **“Without End” in seven more games:** the bird’s nanny, Noah’s Ark, the bath, the paths, dressing up, the piano and the painter.
 - **“Without End” in five more games:** the rocket, the firefly, the umbrella, the rainbow and “What Comes Next?”.
 - **The Party Garland:** continue the pattern of toys and the tree lights up. 7 levels.
 - **Picture Cards:** 132 cards in 16 topics: animals, birds, insects, water and sea animals, food, fruit and vegetables, clothes, toys, things at home, transport, nature, colours, numbers from 0 to 9 and shapes. First look through the cards, then choose the right picture out of 4. The last level mixes all topics. A speaker button reads the name aloud where the device has a voice.
@@ -93,7 +96,7 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 - **TV mode:** settings explain how to show the phone on a TV through Chromecast or AirPlay. In this mode every game goes sideways on the full screen after the first touch, and the screen stays lit.
 - **Update button in the settings:** downloads the newest games at once. Progress stays, and without a connection the old copy keeps working.
 - **QR code in the settings:** point another phone’s camera at it to open the games there.
-- **Golden stickers:** the album now has a sticker for every level, 287 in all. After the first 104 the same friends come in gold, then in rainbow colours.
+- **Golden stickers:** the album now has a sticker for every level, 767 in all. After the first 104 the same friends come in gold, rainbow, silver, emerald and more. The album shows one set ahead, so it stays quick.
 - **Reading aloud from the start:** tasks and praise are read without any settings, and names on cards are always spoken. Only the sound button silences them. A game first loads only its own part of the voice (about 1 to 2 MB), the rest comes quietly later; settings show how much is ready for playing without the internet. A speaker button on every task repeats it.
 - **The long-press menu of the browser** is off on every page, so the gear for parents opens reliably.
 - **Faster drawing:** still pictures in the Bible stories, tales, cards and jigsaw are drawn once and then copied, and the rain in Noah’s Ark no longer slows the game.
@@ -192,7 +195,7 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 - It has a public GitHub repo and a live page.
 - Pages of all games share one template, and picture styles are described in one table. The main page became 40% smaller.
 - The code is split into readable files under `js/`; GitHub joins them into one page for players.
-- There are 831 automatic tests and a README. The site updates only when every test passes.
+- There are 851 automatic tests and a README. The site updates only when every test passes.
 
 ## Not changed
 

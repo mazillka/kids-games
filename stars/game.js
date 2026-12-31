@@ -327,7 +327,7 @@ function scene() {
         [-150, 160],
         [150, 160],
       ];
-    LEVELS.forEach(
+    LEVELS.slice(0, tales0).forEach(
       (L, i) => save.done.includes(i) && at(W / 2 + where[i][0] * s, TH * 0.44 + where[i][1] * s, s * 0.24, () => picture(L)),
     );
     if (!save.done.length)

@@ -87,6 +87,15 @@ let deck = [], // {k, x, y, up, home: вже на ковчезі, fly, flip}
   CW = 80,
   top0 = 200;
 const lvl = () => LEVELS[lv];
+const crowd = LEVELS.map((L) => L.pets.split(' ')).flat();
+LEVELS.task = ['Відкривай картки по дві й знайди всі пари!', 'Turn over two cards at a time and find all the pairs!'];
+LEVELS.endless = (n) => ({
+  pets: shuffled([...new Set(crowd)])
+    .slice(0, Math.min(10, 3 + n))
+    .join(' '),
+  name: ['Ковчег без кінця', 'The Endless Ark'],
+  ask: ['Шукай пари, скільки хочеш!', 'Find the pairs as long as you like!'],
+});
 function start(i) {
   const list = LEVELS[i].pets.split(' ');
   deck = shuffled([...list, ...list]).map((k) => ({ k, up: !!LEVELS[i].open, home: false, fly: 0, turn: 1 }));

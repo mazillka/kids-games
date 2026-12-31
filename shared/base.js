@@ -9,7 +9,7 @@ let W, H, C, DPR; // C: одиниця розміру, від неї рахую�
 let TH; // висота, від якої рахують малюнок титулу: герої стоять над кнопкою «Грати», а не під нею
 const titleFit = () => {
   const y = $('play').getBoundingClientRect().top; // 0, якщо титул сховано
-  TH = y && W < H ? Math.min(H, y / 0.79) : H;
+  TH = y ? Math.min(H, y / 0.79) : H;
 };
 function burst(x, y, n, colors) {
   if (quiet) return;
@@ -185,8 +185,80 @@ const offer = () => {
   return left.find((k) => !passed(k)) || left[0];
 };
 // картка «дякую»: далі наступний рівень, а після останнього інша гра з її значком
+/* Складність: 0 рівні-історії гри, 1 і 2 по вісім нових, їх щоразу складає сама гра.
+   Нові рівні стоять у списку після історій, тож номери у збережених іграх не зсуваються */
+const GRADES = [
+    ['Легко', 'Easy'],
+    ['Середньо', 'Medium'],
+    ['Складно', 'Hard'],
+  ],
+  EIGHT = 8;
+let tales0 = 0, // скільки в грі рівнів-історій
+  tier = 0; // яку складність вибрали на титулі
+const gradeOf = (i) => (tales0 && i >= tales0 ? 1 + (((i - tales0) / EIGHT) | 0) : 0),
+  // номер нового рівня у своїй складності: 0–7
+  stepIn = (i) => (i - tales0) % EIGHT,
+  range = (t) => (t ? [tales0 + (t - 1) * EIGHT, tales0 + t * EIGHT] : [0, tales0]);
+// old: збережене; task: прохання, спільне для нових рівнів
+function addGrades(list, old, task) {
+  tales0 = list.length;
+  tier = [1, 2].includes(old?.tab) ? old.tab : 0;
+  for (let i = 0; i < EIGHT * 2; i++)
+    list.push({
+      name: i < EIGHT ? ['Середній рівень', 'Medium level'] : ['Складний рівень', 'Hard level'],
+      ask: task,
+      end:
+        i < EIGHT
+          ? ['Чудово! Усе вийшло!', 'Great! It all worked out!']
+          : ['Було складно, а все вийшло!', 'It was hard, but it all worked out!'],
+    });
+}
+// три кнопки з зірками під «Грати»; save.tab пам'ятає вибір, store() його записує, again() малює титул заново
+function gradeRow(save, store, again, full = (_t) => false) {
+  let row = $('grade');
+  if (!row) {
+    row = document.createElement('div');
+    row.id = 'grade';
+    row.setAttribute('role', 'group');
+    row.setAttribute('aria-label', tr('Складність', 'Difficulty'));
+    $('first').after(row);
+  }
+  row.replaceChildren(
+    ...GRADES.map((name, t) => {
+      const b = document.createElement('button');
+      b.innerHTML = '<i></i>'.repeat(t + 1);
+      b.setAttribute('aria-label', tr(...name));
+      b.setAttribute('aria-pressed', String(t == tier));
+      b.classList.toggle('full', full(t));
+      b.onclick = () => {
+        tier = save.tab = t;
+        store();
+        again();
+        $('grade').children[t].focus({ preventScroll: true });
+        say(tr(...name) + '.');
+      };
+      return b;
+    }),
+  );
+}
+// титул гри, де в кожної складності свої рівні
+function gradePicker(list, save, begin, store, again, extra) {
+  const [from, to] = range(tier),
+    part = list.slice(from, to);
+  if (!tier) Object.assign(part, { draw: list.draw, face: list.face, shelf: list.shelf });
+  picker(
+    part,
+    save.done.filter((i) => i >= from && i < to).map((i) => i - from),
+    (i) => begin(i + from),
+    (L, i) => extra?.(L, i + from) ?? '',
+  );
+  gradeRow(save, store, again, (t) => {
+    const [a, z] = range(t);
+    return save.done.filter((i) => i >= a && i < z).length == z - a;
+  });
+}
 function ending(title, text, count, out, pic) {
-  const last = lv == count - 1,
+  const last = lv == (tales0 ? range(gradeOf(lv))[1] : count) - 1,
     other = last && offer();
   card(
     title,

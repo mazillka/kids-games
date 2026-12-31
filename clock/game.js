@@ -93,6 +93,7 @@ const LEVELS = [
     end: ['Булька лягла вчасно. Перший раз у житті!', 'Bubbles went to bed on time. For the first time ever!'],
   },
 ];
+LEVELS.task = ['Булька має для тебе чотири запитання!', 'Bubbles has four questions for you!'];
 LEVELS.endless = (n) => ({
   k: n < 2 ? ['when', 'next'] : ['when', 'next', 'find', 'set'],
   of: [0, 1, 2, 3],
