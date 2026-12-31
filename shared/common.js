@@ -125,7 +125,7 @@ const voice = () =>
 /* Записані голоси: voice/<ім'я>/<частина>.bin, siren українською, heart англійською. Кожна гра має свою частину; shared — спільні фрази, names — назви карток. Гра
    одразу бере лише свої частини, решта завантажується тихо, щоб усе звучало й без інтернету. На початку файлу чотири байти
    довжини, далі { речення: [звідки, скільки] } і самі mp3. */
-const VOICE = '?9'; // після перезапису голосів збільшити
+const VOICE = '?10'; // після перезапису голосів збільшити
 let who = read('veselka-voice') == 'phone' ? 'phone' : 'recorded', // голос самого телефона чи записаний
   pack = null, // { речення: звук }
   jobs = [], // завантаження, що тривають, одне за одним
@@ -308,6 +308,9 @@ const STAGES = {
   choir: 8,
   stars: 8,
   umbrella: 7,
+  fire: 8,
+  train: 8,
+  machines: 8,
   paint: 7,
   order: 8,
   hide: 7,
@@ -344,6 +347,9 @@ const TITLES = {
   wash: ['Лазня Бульки', 'Bubbles’ Bathhouse'],
   choir: ['Жаб’ячий хор', 'Frog Choir'],
   stars: ['Зоряний світлячок', 'Star Firefly'],
+  fire: ['Пожежна команда', 'The Fire Crew'],
+  train: ['Потяг Чух-Чух', 'The Choo-Choo Train'],
+  machines: ['Мийка машин', 'The Truck Wash'],
   umbrella: ['Дивопарасолька', 'The Wonder Umbrella'],
   paint: ['Лісовий маляр', 'The Forest Painter'],
   order: ['Що за чим?', 'What Comes Next?'],
