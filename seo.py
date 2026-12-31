@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 SITE = 'https://mazillka.github.io/kids-games/'
-NAME = 'Ігри для малят'
+NAME = 'Kids Games'
 HELPERS = {'album', 'plan', 'talk', 'print', 'bubble'}  # pages without levels
 
 
@@ -32,7 +32,7 @@ def described(source, page):
     folder = '' if source.parent.resolve() == ROOT.resolve() else source.parent.name
     url = SITE + (folder and folder + '/')
     free = {
-        'inLanguage': ['uk', 'en'],
+        'inLanguage': ['en', 'uk'],
         'isAccessibleForFree': True,
         'audience': {'@type': 'PeopleAudience', 'suggestedMinAge': 3, 'suggestedMaxAge': 8},
     }
@@ -54,7 +54,7 @@ def described(source, page):
         page = page.replace('<body>', f'<body><noscript><h1>{escape(title)}</h1><p>{escape(text)}</p><a href="../">{NAME}</a></noscript>', 1)
     else:
         games = pages()
-        data = {'@type': 'WebSite', 'name': NAME, 'alternateName': 'Kids Games', 'url': url, 'description': text, **free, 'hasPart': [
+        data = {'@type': 'WebSite', 'name': NAME, 'alternateName': 'Ігри для малят', 'url': url, 'description': text, **free, 'hasPart': [
             {'@type': 'VideoGame', 'name': t, 'url': f'{SITE}{n}/', 'description': d} for n, (t, d) in games.items() if n not in HELPERS
         ]}
 
@@ -75,16 +75,16 @@ if __name__ == '__main__':
         + ''.join(f'<url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n', 'utf-8')
     line = lambda n: f'- [{games[n][0]}]({SITE}{n}/): {games[n][1]}\n'
     (ROOT / 'llms.txt').write_text(
-        f"""# {NAME} (Kids Games)
+        f"""# {NAME} (Ігри для малят)
 
 > {about((ROOT / 'index.html').read_text('utf-8'))[1]}
 
-Free browser games in Ukrainian (and English) for children aged about 3 to 8. No ads, no accounts, no tracking, no purchases. They work offline and can be installed on Android, iPhone and iPad from the browser. A child cannot lose; tasks are read aloud, so reading is not needed.
+Free browser games in English and Ukrainian for children aged about 3 to 8. No ads, no accounts, no tracking, no purchases. They work offline and can be installed on Android, iPhone and iPad from the browser. A child cannot lose; tasks are read aloud, so reading is not needed.
 
-- [Про ігри, для дорослих / About, for parents]({SITE}about.html)
+- [About the games, for parents]({SITE}about.html)
 - [Source code](https://github.com/mazillka/kids-games)
 
-## Ігри
+## Games
 {''.join(line(n) for n in games if n not in HELPERS)}
-## Для дорослих
+## Helpers
 {''.join(line(n) for n in games if n in HELPERS)}""", 'utf-8')

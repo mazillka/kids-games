@@ -1,8 +1,8 @@
 {
-  "name": "Ігри для дітей",
-  "short_name": "Ігри",
-  "description": "Ігри для дітей українською: картки, розмальовки, лічба, літери, хованки. Без реклами й без інтернету",
-  "lang": "uk",
+  "name": "Kids Games",
+  "short_name": "Games",
+  "description": "Games for kids in English and Ukrainian: cards, colouring, counting, letters, hide and seek. No ads, works offline",
+  "lang": "en",
   "id": "./",
   "start_url": "./",
   "scope": "./",
@@ -39,7 +39,7 @@
   ],
   "shortcuts": [
     {
-      "name": "Картки",
+      "name": "Picture Cards",
       "url": "cards/",
       "icons": [
         {
@@ -50,7 +50,7 @@
       ]
     },
     {
-      "name": "Зорик-копач",
+      "name": "Zoryk the Digger",
       "url": "zoryk/",
       "icons": [
         {
@@ -61,7 +61,7 @@
       ]
     },
     {
-      "name": "Гараж Гайки",
+      "name": "Nutty’s Garage",
       "url": "garage/",
       "icons": [
         {
@@ -78,42 +78,42 @@
       "sizes": "540x1170",
       "type": "image/webp",
       "form_factor": "narrow",
-      "label": "Усі ігри"
+      "label": "All games"
     },
     {
       "src": "shots/9.webp",
       "sizes": "540x1170",
       "type": "image/webp",
       "form_factor": "narrow",
-      "label": "Веселкові рятівники"
+      "label": "Rainbow Rescuers"
     },
     {
       "src": "shots/5.webp",
       "sizes": "540x1170",
       "type": "image/webp",
       "form_factor": "narrow",
-      "label": "Казки Зорика"
+      "label": "Zoryk’s Tales"
     },
     {
       "src": "shots/6.webp",
       "sizes": "540x1170",
       "type": "image/webp",
       "form_factor": "narrow",
-      "label": "Одягни звірят"
+      "label": "Dress the Animals"
     },
     {
       "src": "shots/2.webp",
       "sizes": "540x1170",
       "type": "image/webp",
       "form_factor": "narrow",
-      "label": "Картки"
+      "label": "Picture Cards"
     },
     {
       "src": "shots/10.webp",
       "sizes": "540x1170",
       "type": "image/webp",
       "form_factor": "narrow",
-      "label": "Ноїв ковчег"
+      "label": "Noah’s Ark"
     }
   ]
 }

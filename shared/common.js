@@ -41,11 +41,11 @@ const quietly = () => document.documentElement.classList.toggle('quiet', quiet);
 quietly();
 
 /* ---------- з «Кицею Веселкою» спільні: мова, звук, читання вголос, час гри на день ---------- */
-// вибір дорослих важить більше за мову браузера; жодної з наших двох мов там немає — українська.
-// Пошукові роботи заходять з англійською, а шукати ігри мають українською
-const native = (list) => list.map((l) => l.slice(0, 2).toLowerCase()).find((l) => l == 'uk' || l == 'en') ?? 'uk';
-const eng = (read('veselka-lang') || native(/bot\b/i.test(navigator.userAgent) ? [] : (navigator.languages ?? []))) == 'en',
+// вибір дорослих важить більше за мову браузера; українська лише для українського браузера, для всіх інших англійська
+const native = (l) => (/^uk\b/i.test(l ?? '') ? 'uk' : 'en');
+const eng = (read('veselka-lang') || native(navigator.language)) != 'uk',
   tr = (uk, en) => (eng ? en : uk);
+document.documentElement.lang = tr('uk', 'en');
 let aloud = read('veselka-aloud') != '0', // малюк ще не читає, тож усе читаємо вголос, доки дорослі не вимкнуть
   limit = +read('veselka-limit') || 0,
   mute = read('veselka-mute') == '1',

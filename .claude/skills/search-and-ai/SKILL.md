@@ -10,12 +10,12 @@ The games draw themselves with scripts, and most AI robots run none. `seo.py` th
 All of it comes from two lines of each page, so write them well:
 
 - `<title>`: the name of the game. The site name is added.
-- `description`: what the child does, for whom, "безкоштовна", up to 160 letters. Only what is true.
+- `description`: what the child does, for whom, in English, "free", up to 160 letters. Only what is true.
 
 Also:
 
 - A new game needs `shots/og/<game>.jpg`, 1200×630.
-- `about.html` answers the questions of parents in plain HTML. The answers stand there twice: in the text and in the `FAQPage` data. Change both; a test compares them.
+- `about.html` answers the questions of parents in English and, for a Ukrainian browser, in Ukrainian. The English answers stand there twice: in the text and in the `FAQPage` data. Change both; a test compares them.
 - `kitty.html` stays out of everything.
 - Never write reviews, ratings or numbers of players that do not exist.
 

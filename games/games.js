@@ -32,11 +32,10 @@ const ABOUT = {
   ears: ['Слухай: хто це каже й де гучніше?', 'Listen: who says that, and which is louder?'],
   bubble: ['Без завдань: бульбашки, вогники й пісок', 'No tasks: bubbles, lights and sand'],
 };
-document.documentElement.lang = tr('uk', 'en');
 document.querySelector('h1').textContent = tr('Усі ігри', 'All games');
 document.title = tr(
   'Ігри для малят: безкоштовно, українською, без реклами',
-  'Kids Games: free, no ads, in Ukrainian and English',
+  'Kids Games: free, no ads, in English and Ukrainian',
 );
 for (const a of document.querySelectorAll('[data-game]')) {
   const k = a.dataset.game,

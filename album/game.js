@@ -114,7 +114,6 @@ const PLAIN = ORDER.length;
 for (let i = 0; ORDER.length < STICKERS; i++) ORDER.push(ORDER[i]);
 const have = earned(),
   seen = +read('veselka-seen') || 0;
-document.documentElement.lang = tr('uk', 'en');
 document.title = document.querySelector('h1').textContent = tr('Мої наліпки', 'My Stickers');
 $('hub').setAttribute('aria-label', tr('Усі ігри', 'All games'));
 $('snd').setAttribute('aria-label', tr('Звук', 'Sound'));

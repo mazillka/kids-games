@@ -292,7 +292,6 @@ function picker(levels, done, begin, extra = (_level, _i) => '') {
   }
 }
 function titled(uk, en) {
-  document.documentElement.lang = tr('uk', 'en');
   document.querySelector('h1').textContent = tr(uk, en);
   document.title = `${tr(uk, en)} · ${tr('Ігри для малят', 'Kids Games')}`;
   for (const [i, uk, en] of [
