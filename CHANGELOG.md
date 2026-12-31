@@ -91,6 +91,7 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 - **What to repeat:** the child’s progress now shows what is mixed up with what, for example “Б and В”, up to three things worth repeating, and adding with taking away. In Add and Take Away, answers the child got wrong come up more often.
 - **Fixed:** the Garland could freeze when a child who found it easy came back to its first level.
 - **Fairer counting:** in Add and Take Away the right answer can be on any button, and in “Without End” mistakes in one task no longer make all later ones easier.
+- **Hold the screen:** in the settings grown-ups choose whether the games turn with the phone, stay upright or stay sideways. In a browser tab the games go full screen for this. An iPhone does not allow it, so the settings explain how to lock the screen there.
 - **Settings in four groups:** child, sound and voice, phone and TV, about the games.
 - **Cars instead of level numbers** in the garage, so a child finds a favourite by its picture.
 - **TV mode:** settings explain how to show the phone on a TV through Chromecast or AirPlay. In this mode every game goes sideways on the full screen after the first touch, and the screen stays lit.
@@ -195,7 +196,7 @@ The main page lets the player pick a game and shows progress. The Kitty game is 
 - It has a public GitHub repo and a live page.
 - Pages of all games share one template, and picture styles are described in one table. The main page became 40% smaller.
 - The code is split into readable files under `js/`; GitHub joins them into one page for players.
-- There are 851 automatic tests and a README. The site updates only when every test passes.
+- There are 855 automatic tests and a README. The site updates only when every test passes.
 
 ## Not changed
 

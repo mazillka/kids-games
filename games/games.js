@@ -287,8 +287,33 @@ $('tvs').onclick = () => {
   tvText();
   if (bigScreen) return;
   awake?.release();
-  if (document.fullscreenElement) document.exitFullscreen();
+  release();
+  settle();
 };
+
+/* ---------- яким боком тримати екран ---------- */
+const SIDES = {
+  '': ['повертається сам', 'turns by itself'],
+  portrait: ['лише вертикально', 'upright only'],
+  landscape: ['лише горизонтально', 'sideways only'],
+};
+const sideText = () => ($('turnb').textContent = tr('Екран: ', 'Screen: ') + tr(...SIDES[screenSide]));
+$('turnb').onclick = async () => {
+  const names = Object.keys(SIDES);
+  screenSide = names[(names.indexOf(screenSide) + 1) % 3];
+  release();
+  const ok = await settle();
+  if (!ok) screenSide = '';
+  keep('veselka-turn', screenSide);
+  sideText();
+  $('turns').textContent = ok
+    ? ''
+    : tr(
+        'Тут гра не може втримати екран. На iPhone та iPad відкрий Центр керування й натисни замочок зі стрілкою.',
+        'The game cannot hold the screen here. On an iPhone or iPad open Control Centre and tap the lock with an arrow.',
+      );
+};
+sideText();
 
 /* ---------- примусове оновлення: свіжі ігри в запас телефона; збереження й голос не чіпаємо ---------- */
 // спершу завантажуємо все й лише тоді замінюємо: без інтернету ігри залишаються, які були

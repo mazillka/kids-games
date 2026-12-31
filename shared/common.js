@@ -4,7 +4,7 @@ const $ = (i) => document.getElementById(i);
 for (const type of ['contextmenu', 'dragstart']) addEventListener(type, (e) => e.preventDefault());
 // у телефоні може гратися кілька дітей. Перша має давні ключі, у решти перед ключем номер; налаштування дорослих спільні
 const kidCount = () => Math.max(1, Math.min(4, read('veselka-kids') | 0)),
-  shared = /^veselka-(lang|mute|aloud|voice|music|limit|tab|tv|look|kids?)$/,
+  shared = /^veselka-(lang|mute|aloud|voice|music|limit|tab|tv|turn|look|kids?)$/,
   own = (k) => (shared.test(k) || !kid ? k : `${kid}/${k}`);
 let kid = 0;
 const read = (k) => {
@@ -262,16 +262,44 @@ async function spread() {
   if (!bigScreen) return;
   if (!awake || awake.released) awake = await navigator.wakeLock?.request('screen').catch(() => null);
 }
+/* ---------- яким боком тримати екран: '' як телефон, portrait чи landscape ---------- */
+let screenSide = ['portrait', 'landscape'].find((s) => s == read('veselka-turn')) ?? '',
+  locked = ''; // який бік уже замкнено
+const wanted = () => (bigScreen ? 'landscape' : screenSide),
+  turnable = () => !!screen.orientation?.lock; // на iPhone сторінка цього не вміє
+async function lockSide() {
+  const side = wanted();
+  try {
+    await screen.orientation.lock(side);
+    locked = side;
+  } catch {}
+  return locked == side;
+}
+// встановлена гра замикає екран одразу, а у вкладці браузер дозволяє це лише на весь екран
+async function settle() {
+  if (!wanted() || locked == wanted()) return true;
+  if (!bigScreen && (!turnable() || (await lockSide()))) return turnable();
+  if (!document.fullscreenElement) await document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).catch(() => {});
+  if (!wanted()) release(); // поки екран розгортався, вибір скасували
+  if (await lockSide()) return true;
+  if (!bigScreen) {
+    screenSide = ''; // комп'ютер не повертається: весь екран тут ні до чого
+    if (document.fullscreenElement) document.exitFullscreen();
+  }
+  return false;
+}
+function release() {
+  locked = '';
+  screen.orientation?.unlock?.();
+  if (!wanted() && document.fullscreenElement) document.exitFullscreen();
+}
+if (wanted() && turnable()) lockSide();
 // на весь екран браузер пускає лише після дотику, а кожна гра це нова сторінка
 addEventListener('pointerup', () => {
-  if (!bigScreen) return;
   spread();
-  if (document.fullscreenElement) return;
-  document.documentElement
-    .requestFullscreen?.({ navigationUI: 'hide' })
-    .then(() => screen.orientation?.lock?.('landscape'))
-    .catch(() => {}); // де цього немає, гра йде, як звичайно
+  if (!document.fullscreenElement) settle();
 });
+document.addEventListener('fullscreenchange', () => document.fullscreenElement || (locked = ''));
 document.addEventListener('visibilitychange', () => document.hidden || spread());
 
 const asleep = () => limit > 0 && played.d == today() && played.s >= limit * 60;
